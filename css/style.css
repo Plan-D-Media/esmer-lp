@@ -1,0 +1,1635 @@
+/* ==========================================================================
+   ESMER Skin & Wellness - Google Ads landing page (all services)
+   Design system: ESMER-DESIGN.md. Layout + copy: Main.dc.html.
+   Motion: DESIGN.md section 7, Implementation A (pure CSS, no JS, no GSAP).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens (DESIGN.md section 2)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --brown-700: #773B27;
+  --brown-900: #492113;
+  --rust-600:  #9B482D;
+  --clay-400:  #C97B61;
+  --sand-500:  #A38F74;
+
+  /* Grounds */
+  --cream-100: #F6F1E7;
+  --cream-50:  #FFF9F3;
+  --peach-200: #FAD6B1;
+  --line:        #EADFD0;
+  --line-strong: #E2D3BF;
+  --slot:        #E9DCCB;
+
+  /* Neutrals */
+  --charcoal-800: #2C3338;
+  --charcoal-700: #363E44;
+  --ink:       #333333;
+  --ink-soft:  #4A4A4A;
+  --muted:     #5C4A40;
+  --on-dark:      #D9DCDF;
+  --on-dark-soft: #B9BEC3;
+  --white:     #FFFFFF;
+
+  /* Secondary ground + text values used by the approved design */
+  --ink-warm:      #4A3A33; /* hero sub-copy */
+  --on-brown-soft: #F3E4D3; /* captions on brown / on photo tiles */
+  --tech-body:     #C9CDD1; /* tech card body copy on charcoal-700 */
+  --input-border:  #D8C8B4;
+  --form-note:     #6B5B52;
+  --ring-dashed:   #DCC9B2;
+  --ring-solid:    #E6D7C4;
+  --tech-photo-bg: #F1ECE4;
+  --rule-dark:     #454D54; /* footer dividers */
+  --border-dark:   #556069; /* rail + social buttons */
+  --map-bg:        #3A434A;
+
+  /* Type */
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+
+  /* Radius (DESIGN.md section 4) */
+  --r-chip: 25px;
+  --r-pill: 40px;
+  --r-input: 6px;
+  --r-card: 14px;
+  --r-tile: 20px;
+  --r-panel: 24px;
+  --r-arch: 280px 280px 20px 20px;
+
+  /* Elevation - warm, brown-tinted, never grey */
+  --sh-rest:  0 10px 28px rgba(73, 33, 19, .08);
+  --sh-hover: 0 24px 50px rgba(73, 33, 19, .16);
+  --sh-float: 0 18px 40px rgba(73, 33, 19, .14);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 24px;
+
+  /* Motion (DESIGN.md section 7) */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-fast: 300ms;
+  --dur-base: 600ms;
+  --dur-slow: 1000ms;
+  --dur-cine: 2400ms;
+  --stagger: 120ms;
+  --rise: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+* { box-sizing: border-box }
+
+body {
+  margin: 0;
+  width: 100%;
+  background: var(--white);
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brown-700) }
+a:hover { color: var(--brown-900) }
+
+img { display: block; max-width: 100% }
+
+summary { cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+
+html { scroll-behavior: smooth }
+
+/* Sticky header must not cover an anchor target */
+:target,
+section[id],
+#hero-form { scroll-margin-top: 92px }
+
+/* Visible focus ring (DESIGN.md section 12): 2px rust, 3px offset.
+   Switched to peach on charcoal/brown grounds so it stays visible. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--rust-600);
+  outline-offset: 3px;
+}
+:where(.site-header, .s-tech, .s-enquire, .site-footer, .s-trust)
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--peach-200);
+}
+
+/* Screen-reader-only (used for form error live regions and legends) */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. Motion system - Implementation A (DESIGN.md section 7)
+   Reveals use the `translate` property; hover lift uses `transform`.
+   They are separate properties on purpose, so a revealed card can still lift.
+   -------------------------------------------------------------------------- */
+@keyframes rise   { from { opacity: 0; translate: 0 var(--rise) } to { opacity: 1; translate: 0 0 } }
+@keyframes lineUp { from { translate: 0 110% }                    to { translate: 0 0 } }
+@keyframes fadeIn { from { opacity: 0 }                           to { opacity: 1 } }
+@keyframes kb     { from { scale: 1.12 }                          to { scale: 1 } }
+@keyframes floaty { 0%, 100% { translate: 0 0 } 50% { translate: 0 -10px } }
+@keyframes marq   { to { transform: translateX(-50%) } }
+@keyframes spin   { to { rotate: 360deg } }
+@keyframes prog   { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+.in     { animation: rise var(--dur-slow) var(--ease-out) both }
+.ln     { display: block; overflow: hidden; padding-bottom: .06em }
+.ln > span { display: inline-block; animation: lineUp 1.1s var(--ease-out) both }
+.kb     { animation: kb var(--dur-cine) var(--ease-out) both }
+.floaty { animation: floaty 5s ease-in-out infinite }
+.spin   { animation: spin 60s linear infinite }
+
+.marq { display: flex; width: max-content; animation: marq 48s linear infinite }
+.marq:hover { animation-play-state: paused }
+
+.lift { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out) }
+.lift:hover { transform: translateY(-8px); box-shadow: var(--sh-hover) }
+
+.zoom [data-photo] { transition: transform 1.1s var(--ease-out) }
+.zoom:hover [data-photo] { transform: scale(1.07) }
+
+.btn { gap: 10px; transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast), filter var(--dur-fast) }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(73, 33, 19, .22); filter: brightness(1.06) }
+.btn .arr { transition: transform var(--dur-fast) var(--ease-out) }
+.btn:hover .arr { transform: translateX(5px) }
+
+details summary { transition: color .25s }
+details summary:hover { color: var(--rust-600) }
+details[open] .faq-plus { transform: rotate(45deg) }
+details[open] > p { animation: rise var(--dur-base) var(--ease-out) both }
+
+/* Scroll progress bar: only where scroll-driven animations exist */
+.prog { display: none }
+
+@supports (animation-timeline: view()) {
+  .rv, .stag > * {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+  }
+  .stag > *:nth-child(3n+2) { animation-range: entry 7% cover 31% }
+  .stag > *:nth-child(3n+3) { animation-range: entry 14% cover 38% }
+
+  .prog {
+    display: block;
+    position: fixed;
+    left: 0; right: 0; top: 0;
+    height: 3px;
+    background: var(--clay-400);
+    transform-origin: 0 50%;
+    z-index: 60;
+    animation: prog linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  html { scroll-behavior: auto }
+  .rail { scroll-behavior: auto }
+}
+
+/* --------------------------------------------------------------------------
+   4. Shared components (DESIGN.md section 6)
+   -------------------------------------------------------------------------- */
+
+/* Buttons ---------------------------------------------------------------- */
+.btn-primary,
+.btn-outline,
+.btn-peach,
+.btn-white,
+.btn-outline-peach {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  min-height: 54px;
+  padding: 0 30px;
+  border-radius: var(--r-pill);
+  background: var(--brown-700);
+  color: var(--white);
+  font-size: 16px;
+  letter-spacing: .3px;
+}
+.btn-outline {
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--brown-700);
+  color: var(--brown-700);
+  font-size: 16px;
+}
+/* Primary flips to peach on brown / charcoal grounds */
+.btn-peach {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--r-chip);
+  background: var(--peach-200);
+  color: var(--brown-900);
+  font-size: 15px;
+}
+.btn-white {
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--r-chip);
+  background: var(--white);
+  color: var(--brown-700);
+  font-size: 15px;
+}
+.btn-outline-peach {
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--r-chip);
+  border: 1.5px solid var(--peach-200);
+  color: var(--peach-200);
+  font-size: 15px;
+}
+.btn-sm { min-height: 48px; padding: 0 24px; font-size: 15px }
+.btn-50 { min-height: 50px; padding: 0 24px; font-size: 15px }
+.btn-50-narrow { min-height: 50px; padding: 0 20px; font-size: 15px }
+
+/* Eyebrow + headings ---------------------------------------------------- */
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: var(--rust-600);
+}
+.eyebrow-rule { display: flex; align-items: center; gap: 12px }
+.eyebrow-rule > .rule { width: 36px; height: 1px; background: var(--rust-600); flex: none }
+.eyebrow-peach { color: var(--peach-200) }
+
+h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 44px;
+  line-height: 1.08;
+  font-weight: 600;
+  color: var(--brown-700);
+}
+h2 em { font-style: italic; color: var(--rust-600) }
+h2.on-dark { color: var(--white) }
+h2.on-dark em { color: var(--peach-200) }
+.h2-42 { font-size: 42px; line-height: 1.1 }
+.h2-46 { font-size: 46px }
+
+.sec-head { display: flex; flex-direction: column; gap: 12px }
+.sec-head-640 { max-width: 640px }
+.sec-head-720 { max-width: 720px }
+.sec-head-760 { max-width: 760px }
+.sec-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.sec-intro { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft) }
+.sec-intro-380 { max-width: 380px }
+.sec-intro-dark { color: var(--on-dark) }
+.sec-stack { display: flex; flex-direction: column }
+
+/* Chips ------------------------------------------------------------------- */
+.chip {
+  padding: 9px 16px;
+  border-radius: var(--r-chip);
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--line-strong);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brown-700);
+}
+.chip-photo {
+  padding: 7px 13px;
+  border-radius: var(--r-chip);
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .35);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+}
+.chip-more {
+  padding: 7px 13px;
+  border-radius: var(--r-chip);
+  background: rgba(255, 255, 255, .92);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown-700);
+  white-space: nowrap;
+}
+
+/* Image slots: client photography not yet supplied.
+   These are dev placeholders. They must never ship as images. */
+.slot {
+  background: var(--slot);
+  color: var(--brown-700);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.slot-fill { position: absolute; inset: 0 }
+
+/* Real photography */
+.photo { width: 100%; height: 100%; object-fit: cover }
+
+/* --------------------------------------------------------------------------
+   5. Header (sticky, frosted charcoal; logo + call pill only)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(44, 51, 56, .92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px var(--gutter);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+/* Wordmark is one element, so it can be swapped for an image in one place */
+.brand { text-decoration: none; display: flex; flex-direction: column; gap: 2px }
+.brand-name {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  color: var(--white);
+  line-height: 1;
+}
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--slot);
+  font-weight: 500;
+}
+.header-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--r-chip);
+  background: var(--peach-200);
+  color: var(--brown-900);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero
+   -------------------------------------------------------------------------- */
+.s-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream-100);
+  padding: 80px var(--gutter) 96px;
+}
+.hero-ring,
+.hero-ring-2 { position: absolute; border-radius: 50%; pointer-events: none }
+.hero-ring {
+  right: -180px; top: -200px;
+  width: 640px; height: 640px;
+  border: 1px dashed var(--ring-dashed);
+}
+.hero-ring-2 {
+  left: -140px; bottom: -220px;
+  width: 460px; height: 460px;
+  border: 1px solid var(--ring-solid);
+}
+.hero-inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+}
+.hero-copy {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.hero-h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 60px;
+  line-height: 1.02;
+  font-weight: 600;
+  color: var(--brown-700);
+  letter-spacing: -.5px;
+}
+.hero-h1 .accent { font-style: italic; color: var(--rust-600) }
+.hero-sub {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink-warm);
+  max-width: 540px;
+}
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.hero-trust {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-media {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.hero-arch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 11;
+  border-radius: var(--r-arch);
+  overflow: hidden;
+  background: var(--slot);
+}
+.hero-arch .slot { font-size: 14px; padding: 0 24px }
+/* badge sits over background, never over a face */
+/* Anchored to .hero-media (the image column), not to .hero-arch, so it can hang
+   past the arch's left edge. The arch is 10:11 and the 360x720 source is bottom-
+   anchored, so only the top 55% of the file shows: the tallest head lands about
+   120px below the arch's top edge at a 1200px container. top:0 puts the badge's
+   68px box at 0-68px, clearing that comfortably, and the float only travels up. */
+.hero-badge { position: absolute; left: 0; top: 0; z-index: 3 }
+
+/* badge sits over background, never over a face */
+/* The 40px hang past the arch's left edge applies only once the hero is really
+   two columns. 520 + 440 + 56 gap means it stacks below 1064px, and there
+   hero-media starts at the 24px gutter, so a negative left would push the badge
+   off the viewport and .s-hero's overflow:hidden would shear it. In the stacked
+   range the badge stays at left:0, where the much larger arch puts the faces
+   90px or more below it. */
+@media (min-width: 1064px) {
+  .hero-badge { left: -40px }
+}
+.hero-badge-card {
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 14px 18px;
+  box-shadow: 0 16px 36px rgba(73, 33, 19, .16);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-badge-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--cream-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.hero-badge-text { display: flex; flex-direction: column; gap: 2px }
+.hero-badge-title { font-size: 14px; font-weight: 700; color: var(--brown-900) }
+.hero-badge-sub { font-size: 12px; color: var(--muted) }
+
+/* --------------------------------------------------------------------------
+   7. Forms (both instances are identical - DESIGN.md section 6)
+   The form never animates after load and never moves on scroll.
+   -------------------------------------------------------------------------- */
+.lead-form {
+  background: var(--white);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lead-form--hero {
+  margin: -110px 24px 0;
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+  box-shadow: var(--sh-float);
+}
+.lead-form--final {
+  flex: 1 1 420px;
+  min-width: 0;
+  padding: 28px;
+}
+.form-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--brown-700);
+  line-height: 1.1;
+}
+.form-row { display: flex; flex-wrap: wrap; gap: 12px }
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown-900);
+}
+.field--half { flex: 1 1 160px }
+
+.field input[type="text"],
+.field input[type="tel"],
+.field select {
+  height: 46px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-input);
+  font: inherit;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--white);
+}
+.field input[type="text"],
+.field input[type="tel"] { padding: 0 12px }
+.field select { padding: 0 10px }
+
+.field input:focus,
+.field select:focus { border-color: var(--brown-700) }
+
+/* Inline validation */
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] { border-color: #B3261E }
+.field-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: #B3261E;
+  min-height: 0;
+}
+.field-error:empty { display: none }
+
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.consent input[type="checkbox"] {
+  width: 18px; height: 18px;
+  margin-top: 1px;
+  accent-color: var(--brown-700);
+  flex: none;
+}
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  border: 0;
+  border-radius: var(--r-input);
+  background: var(--brown-700);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+.form-submit[disabled] { opacity: .7; cursor: progress }
+.form-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--form-note);
+  text-align: center;
+}
+
+/* OTP step: only shown when CONFIG.OTP_ENABLED is true */
+.otp-step { display: none; flex-direction: column; gap: 10px }
+.otp-step[data-active="true"] { display: flex }
+.otp-input {
+  height: 46px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-input);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 18px;
+  letter-spacing: 6px;
+  text-align: center;
+}
+.otp-resend {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brown-700);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Inline success state, re-using the card it replaces */
+.form-success { display: none; flex-direction: column; gap: 10px; text-align: center; padding: 8px 0 }
+.form-success[data-active="true"] { display: flex }
+.form-success-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--cream-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.form-success-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--brown-700);
+  line-height: 1.15;
+}
+.form-success-note { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft) }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+
+/* --------------------------------------------------------------------------
+   8. Trust strip
+   -------------------------------------------------------------------------- */
+.s-trust { background: var(--brown-700); padding: 22px var(--gutter) }
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.trust-item { display: flex; flex-direction: column; gap: 2px; color: var(--white) }
+.trust-fact { font-family: var(--serif); font-size: 24px; font-weight: 600 }
+.trust-note { font-size: 13px; color: var(--on-brown-soft) }
+
+/* --------------------------------------------------------------------------
+   9. Treatments ribbon (marquee, aria-hidden, content duplicated once)
+   -------------------------------------------------------------------------- */
+.s-ribbon {
+  background: var(--cream-50);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding: 20px 0;
+}
+.marq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--brown-700);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   10. Treatments bento
+   -------------------------------------------------------------------------- */
+.s-services { padding: 88px var(--gutter) }
+.s-services .wrap,
+.s-plans .wrap,
+.s-why .wrap,
+.s-how .wrap,
+.s-doctors .wrap,
+.s-reviews .wrap { display: flex; flex-direction: column }
+.s-services .wrap { gap: 36px }
+
+.bento {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-rows: 300px 300px;
+  gap: 16px;
+}
+.b-skin { grid-row: 1 / span 2 }
+.b-ww   { grid-column: 2 / span 2 }
+
+.tile {
+  position: relative;
+  border-radius: var(--r-tile);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-decoration: none;
+  min-height: 300px;
+  background: var(--slot);
+}
+.tile .slot {
+  align-items: flex-start;
+  padding: 28px 24px 0;
+}
+.tile-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(43, 20, 11, .86) 0%,
+    rgba(43, 20, 11, .45) 42%,
+    rgba(43, 20, 11, 0) 70%);
+}
+.tile-count {
+  position: absolute;
+  top: 18px; left: 18px;
+  padding: 6px 12px;
+  border-radius: var(--r-chip);
+  background: var(--white);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--brown-700);
+}
+.tile-arrow {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--peach-200);
+  color: var(--brown-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tile-body {
+  position: relative;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.b-skin .tile-body { padding: 32px }
+.tile-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1;
+}
+.b-skin .tile-title { font-size: 48px }
+.tile-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--on-brown-soft);
+  max-width: 440px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; transition: translate var(--dur-base) var(--ease-out) }
+.tile:hover .chips { translate: 0 -4px }
+
+.cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--cream-100);
+  border-radius: 16px;
+  padding: 22px 28px;
+}
+.cta-bar p { margin: 0; font-size: 17px; color: var(--brown-900); font-weight: 500 }
+
+/* --------------------------------------------------------------------------
+   11. Seasonal plans (tab selector + split panel)
+   -------------------------------------------------------------------------- */
+.s-plans { background: var(--cream-100); padding: 88px var(--gutter) }
+.s-plans .wrap { gap: 32px }
+
+.tablist { display: flex; flex-wrap: wrap; gap: 10px }
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 60px;
+  padding: 10px 20px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  background: var(--white);
+  color: var(--brown-900);
+  border: 1px solid var(--line-strong);
+  transition: background-color var(--dur-fast), color var(--dur-fast),
+              box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+.tab:hover { transform: translateY(-2px) }
+/* Colour is never the only signal: the active tab also gains weight + shadow */
+.tab[aria-selected="true"] {
+  background: var(--brown-700);
+  color: var(--white);
+  border: 1px solid var(--brown-700);
+  box-shadow: 0 10px 24px rgba(119, 59, 39, .25);
+}
+.tab-label { font-size: 15px; font-weight: 700 }
+.tab-sub { font-size: 12px; opacity: .8 }
+
+.plan-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  background: var(--white);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(73, 33, 19, .10);
+}
+.plan-photo { position: relative; min-height: 520px; overflow: hidden }
+.plan-photo .slot { padding: 0 32px }
+.plan-meta {
+  position: absolute;
+  left: 20px; bottom: 20px;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 22px;
+}
+.plan-meta-cell { display: flex; flex-direction: column; gap: 2px }
+.plan-meta-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--rust-600);
+}
+.plan-meta-value { font-size: 15px; font-weight: 600; color: var(--brown-900) }
+.plan-meta-divider { width: 1px; background: var(--line) }
+
+.plan-body {
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.plan-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--rust-600);
+}
+.plan-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--brown-700);
+  line-height: 1.05;
+}
+.plan-line { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft) }
+.plan-incl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.plan-incl li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tick {
+  flex: none;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--rust-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plan-incl span:last-child { font-size: 15px; color: var(--ink) }
+
+.plan-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.plan-price-block { display: flex; flex-direction: column; gap: 2px }
+.plan-price-label { font-size: 13px; color: var(--muted) }
+.plan-price {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--brown-700);
+  line-height: 1;
+}
+.plan-actions { display: flex; flex-wrap: wrap; gap: 10px }
+.plan-foot-note { margin: 0; font-size: 14px; color: var(--muted) }
+.plan-foot-note a { font-weight: 600 }
+
+/* --------------------------------------------------------------------------
+   12. Why ESMER
+   -------------------------------------------------------------------------- */
+.s-why { padding: 80px var(--gutter) }
+.s-why .wrap { gap: 36px }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 28px;
+}
+.why-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 2px solid var(--brown-700);
+  padding-top: 18px;
+}
+.why-col h3 { margin: 0; font-size: 18px; font-weight: 700; color: var(--brown-900) }
+.why-col p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft) }
+
+/* --------------------------------------------------------------------------
+   13. Technology (horizontal snap rail on charcoal)
+   -------------------------------------------------------------------------- */
+.s-tech { background: var(--charcoal-800); padding: 88px 0 }
+.tech-head {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.tech-head-copy { display: flex; flex-direction: column; gap: 12px; max-width: 680px }
+.rail-nav { display: flex; gap: 10px }
+.railbtn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark);
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast);
+}
+.railbtn:hover {
+  background: var(--peach-200);
+  color: var(--brown-900);
+  transform: scale(1.06);
+}
+
+.rail {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px max(var(--gutter), calc((100% - 1152px) / 2)) 28px;
+  scroll-padding-inline: max(var(--gutter), calc((100% - 1152px) / 2));
+  scrollbar-width: thin;
+  scrollbar-color: var(--rust-600) transparent;
+}
+.rail::-webkit-scrollbar { height: 6px }
+.rail::-webkit-scrollbar-thumb { background: var(--rust-600); border-radius: 6px }
+
+.tech-card {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+  background: var(--charcoal-700);
+  border-radius: var(--r-tile);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.tech-photo { position: relative; overflow: hidden }
+.tech-photo .slot,
+.tech-photo .photo {
+  width: 100%;
+  aspect-ratio: 581 / 500;
+  height: auto;
+}
+.tech-photo .slot {
+  background: var(--tech-photo-bg);
+  font-size: 12.5px;
+  flex-direction: column;
+  padding: 0 16px;
+}
+.tech-photo .photo { background: var(--tech-photo-bg) }
+.tech-num {
+  position: absolute;
+  top: 14px; left: 14px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brown-700);
+  background: var(--white);
+  border-radius: var(--r-chip);
+  padding: 2px 12px;
+}
+.tech-body { padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 8px }
+.tech-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.1;
+}
+.tech-device {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--peach-200);
+}
+.tech-line { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tech-body) }
+
+/* --------------------------------------------------------------------------
+   14. How it works
+   -------------------------------------------------------------------------- */
+.s-how { padding: 80px var(--gutter) }
+.s-how .wrap { gap: 36px }
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.how-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--r-card);
+  background: var(--cream-50);
+  border: 1px solid var(--line);
+}
+.how-num {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--rust-600);
+  line-height: 1;
+}
+.how-card h3 { margin: 0; font-size: 18px; font-weight: 700; color: var(--brown-900) }
+.how-card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft) }
+
+/* --------------------------------------------------------------------------
+   15. Doctors
+   -------------------------------------------------------------------------- */
+.s-doctors { background: var(--cream-100); padding: 80px var(--gutter) }
+.s-doctors .wrap { gap: 36px }
+.s-doctors .sec-head p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-soft) }
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+.doctor-card {
+  background: var(--white);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+/* 4:5 frame per DESIGN.md section 6. The portrait is letterboxed inside it
+   with object-fit: contain, so nothing is cropped and nothing is stretched. */
+.doctor-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  /* match doctor photo backdrop; adjust hex if a seam shows.
+     NOTE: the supplied portraits are cutouts - a tan oval with TRANSPARENT
+     corners - not beige rectangles, so this colour shows around the oval on
+     all four sides, not only in the side gaps. var(--white) blends the photo
+     area into the card; var(--slot) reads as a distinct cream panel. */
+  background: var(--slot);
+}
+/* contain, not cover: source photos are 3:4, frame is 4:5; never crop a doctor's face. */
+.doctor-photo .photo { object-fit: contain; object-position: center bottom }
+
+/* Hover zoom is off for doctor photos only, because scaling re-crops the head.
+   The card's hover lift is untouched. */
+.doctor-card.zoom:hover [data-photo] { transform: none }
+
+.doctor-body { padding: 18px; display: flex; flex-direction: column; gap: 4px }
+.doctor-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--brown-700);
+}
+.doctor-degrees { font-size: 14px; font-weight: 600; color: var(--ink) }
+.doctor-reg { font-size: 13px; color: var(--muted) }
+
+/* --------------------------------------------------------------------------
+   16. Reviews
+   -------------------------------------------------------------------------- */
+.s-reviews { padding: 80px var(--gutter) }
+.s-reviews .wrap { gap: 36px }
+.rating-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.rating-num {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--brown-700);
+  line-height: 1;
+}
+.rating-text { font-size: 14px; line-height: 1.4; color: var(--ink-soft) }
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.review-card {
+  margin: 0;
+  padding: 26px;
+  border-radius: 12px;
+  background: var(--cream-50);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.review-card blockquote { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink) }
+.review-card figcaption { font-size: 14px; font-weight: 600; color: var(--brown-700) }
+.review-disclaimer { margin: 0; font-size: 13px; color: var(--muted) }
+
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--brown-700);
+  border-radius: 12px;
+  padding: 24px 28px;
+}
+.cta-band p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   17. FAQ
+   -------------------------------------------------------------------------- */
+.s-faq { background: var(--cream-50); padding: 88px var(--gutter) }
+.faq-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+.faq-aside {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.faq-aside > p:not(.eyebrow) { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink-soft) }
+.help-card {
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.help-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--slot);
+}
+.help-photo .slot { position: absolute; inset: 0; padding: 0 16px }
+.help-body { padding: 22px; display: flex; flex-direction: column; gap: 14px }
+.help-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--brown-700);
+  line-height: 1.15;
+}
+.help-line { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft) }
+.help-actions { display: flex; flex-wrap: wrap; gap: 10px }
+.btn-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: var(--r-input);
+  background: var(--brown-700);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn-help-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: var(--r-input);
+  border: 1.5px solid var(--brown-700);
+  color: var(--brown-700);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.faq-main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.faq-group { display: flex; flex-direction: column; gap: 10px }
+.faq-group-label {
+  margin: 4px 0 2px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--rust-600);
+}
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--brown-900);
+  min-height: 28px;
+}
+.faq-plus {
+  flex: none;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--cream-100);
+  color: var(--brown-700);
+  font-size: 20px;
+  line-height: 28px;
+  text-align: center;
+  transition: transform .2s;
+}
+.faq-item > p { margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink-soft) }
+
+/* --------------------------------------------------------------------------
+   18. Final enquiry
+   -------------------------------------------------------------------------- */
+.s-enquire { background: var(--brown-700); padding: 80px var(--gutter) }
+.enquire-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+}
+.enquire-copy {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.enquire-copy > p:not(.eyebrow) {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--on-brown-soft);
+}
+.enquire-actions { display: flex; flex-wrap: wrap; gap: 12px }
+
+/* --------------------------------------------------------------------------
+   19. Footer
+   -------------------------------------------------------------------------- */
+.site-footer { background: var(--charcoal-800); color: var(--on-dark) }
+.footer-cta {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 40px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule-dark);
+}
+.footer-cta-copy { display: flex; flex-direction: column; gap: 6px }
+.footer-cta-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.1;
+}
+.footer-cta-title em { font-style: italic; color: var(--peach-200) }
+.footer-cta-line { margin: 0; font-size: 15px; color: var(--on-dark-soft) }
+.footer-cta-actions { display: flex; flex-wrap: wrap; gap: 10px }
+.btn-peach-50 { min-height: 50px; padding: 0 24px; font-size: 15px }
+
+.footer-cols {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 48px var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 14px }
+.footer-wordmark { display: flex; flex-direction: column; gap: 3px }
+.footer-wordmark .brand-name { font-size: 32px }
+.footer-blurb { margin: 0; font-size: 14px; line-height: 1.7; color: var(--on-dark-soft) }
+
+/* Social row - required by the plan doc, styled with the on-dark tokens */
+.footer-social { display: flex; gap: 10px; flex-wrap: wrap }
+.social-link {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--peach-200);
+  transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast);
+}
+.social-link:hover {
+  background: var(--peach-200);
+  color: var(--brown-900);
+  transform: translateY(-2px);
+}
+
+.footer-col { display: flex; flex-direction: column; gap: 6px }
+.footer-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 8px;
+}
+.footer-link {
+  color: var(--on-dark);
+  text-decoration: none;
+  font-size: 14.5px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+.footer-link:hover { color: var(--peach-200) }
+.footer-link-peach { color: var(--peach-200) }
+.footer-link-peach:hover { color: var(--white) }
+.footer-hours { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--on-dark-soft) }
+.footer-visit { display: flex; flex-direction: column; gap: 12px }
+.footer-address { margin: 0; font-size: 14px; line-height: 1.7; color: var(--on-dark) }
+.footer-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--map-bg);
+}
+.footer-map .slot {
+  position: absolute;
+  inset: 0;
+  background: var(--map-bg);
+  color: var(--on-dark);
+  padding: 0 12px;
+}
+.footer-directions {
+  color: var(--peach-200);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-legal { border-top: 1px solid var(--rule-dark) }
+.footer-legal-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 22px var(--gutter) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-disclaimer { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--on-dark-soft) }
+.footer-legal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--on-dark-soft);
+}
+.footer-legal-links { display: flex; flex-wrap: wrap; gap: 18px }
+.footer-legal-links a { color: var(--on-dark-soft) }
+
+/* --------------------------------------------------------------------------
+   20. Mobile sticky bar (shown at 760px and below)
+   -------------------------------------------------------------------------- */
+.mbar {
+  display: none;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  background: var(--white);
+  border-top: 1px solid var(--line-strong);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  gap: 8px;
+  box-shadow: 0 -6px 18px rgba(73, 33, 19, .12);
+}
+.mbar a {
+  flex: 1;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-input);
+  border: 1.5px solid var(--brown-700);
+  color: var(--brown-700);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.mbar .mbar-book {
+  flex: 1.4;
+  background: var(--brown-700);
+  color: var(--white);
+  border-color: var(--brown-700);
+}
+
+/* --------------------------------------------------------------------------
+   21. Breakpoint: 760px - stack everything, show the mobile bar
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  /* --- the approved design's own mobile rules, unchanged --- */
+  .mbar { display: flex }
+  .hide-sm { display: none !important }
+  .hero-h1 { font-size: 40px !important }
+  /* badge sits over background, never over a face */
+  /* The arch is much smaller here, so the faces start only ~77px below its top
+     edge - too tight for the 68px badge to sit inside the arch safely. It is
+     lifted to straddle the arch's top edge instead, sitting mostly on the cream
+     section background: 28px above the arch, 40px over its empty upper area.
+     That clears the faces by ~37px and still leaves 28px of the 56px column gap
+     between the badge and the CTA row above. left:0 keeps it inside the gutter,
+     so nothing hangs off-screen. */
+  .hero-badge { left: 0 !important; top: -28px !important }
+  h2 { font-size: 34px !important }
+  .bento {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: 340px;
+  }
+  .b-skin, .b-ww { grid-row: auto !important; grid-column: auto !important }
+  .plan-panel { grid-template-columns: 1fr !important }
+
+  /* --- added --- */
+
+  /* The fixed bar must not cover a field or the submit button. The design
+     clears it with 88px; this adds the phone's own home-indicator inset. */
+  .pad-sm { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important }
+
+  /* DESIGN.md section 4: "Section padding: 88px top/bottom desktop, 64px
+     mobile". The design canvas kept the desktop values at every width, so
+     this is the one place DESIGN.md is followed over the canvas. */
+  .s-services, .s-plans, .s-faq,
+  .s-why, .s-how, .s-doctors, .s-reviews, .s-enquire { padding: 64px var(--gutter) }
+  .s-tech { padding: 64px 0 }
+  .s-hero { padding: 64px var(--gutter) 72px }   /* 72px: the form card is
+     pulled up into this section and needs clearance below it */
+
+  /* Mobile adaptation per DESIGN.md section 4/5 breakpoint.
+     Desktop keeps the approved 520px photo and 44px body padding. */
+  .plan-photo { min-height: 280px }
+  .plan-body { padding: 24px }
+
+  /* Mobile adaptation per DESIGN.md section 4/5 breakpoint.
+     Inner padding is capped at the 24px gutter so a 390px screen keeps its
+     content width. Every other card (why, how, doctors, tech, FAQ, help,
+     hero form) is already at 24px or less and is left alone. */
+  .b-skin .tile-body { padding: 24px }       /* was 32px */
+  .lead-form--final  { padding: 24px }       /* was 28px */
+  .review-card       { padding: 24px }       /* was 26px */
+  .cta-bar           { padding: 22px 24px }  /* was 22px 28px */
+  .cta-band          { padding: 24px }       /* was 24px 28px */
+}
+
+/* Very narrow phones: keep the two hero name/mobile fields readable */
+@media (max-width: 400px) {
+  .field--half { flex: 1 1 100% }
+  .mbar a { font-size: 14px }
+}
+
+/* --------------------------------------------------------------------------
+   22. Entrance delays (DESIGN.md section 7 hero sequence)
+   Kept as classes rather than inline styles.
+   Hero: eyebrow .05 / lines .15 .28 .41 / sub .55 / chips .65 /
+         buttons .75 / trust line .85 / image column .30
+   -------------------------------------------------------------------------- */
+.dly-05 { animation-delay: .05s }
+.dly-15 { animation-delay: .15s }
+.dly-20 { animation-delay: .20s }
+.dly-28 { animation-delay: .28s }
+.dly-30 { animation-delay: .30s }
+.dly-41 { animation-delay: .41s }
+.dly-55 { animation-delay: .55s }
+.dly-65 { animation-delay: .65s }
+.dly-75 { animation-delay: .75s }
+.dly-85 { animation-delay: .85s }
+
+/* Author styles beat the UA rule for [hidden], so restate it for the
+   panels: without this, the four inactive plan panels would stay visible. */
+.plan-panel[hidden] { display: none }
+
+/* Form-level message (submit failures), inserted after the submit button */
+.form-message { text-align: center }
+
+/* The fields sit in a wrapper so the success state can replace them wholesale.
+   The wrapper has to carry the form's own 14px rhythm, or the fields collapse
+   together: the form's gap only applies between the wrapper and its siblings. */
+.form-fields { display: flex; flex-direction: column; gap: 14px }
+
+/* Photos that fill a fixed-ratio frame: absolute positioning is more robust
+   than height:100% against an aspect-ratio box across browsers. */
+.hero-arch .photo,
+.doctor-photo .photo,
+.help-photo .photo,
+.footer-map .photo,
+.plan-photo .photo { position: absolute; inset: 0; width: 100%; height: 100% }
+
+/* The hero file is 360x720 with the three women in the lower half and empty
+   space above. A centred cover crop would cut the group off mid-torso, so the
+   crop is pinned to the bottom of the arch. */
+.hero-arch .photo { object-position: center bottom }
+
+/* WHEN images/esmer-hero-desktop.webp (800x880) ARRIVES: that file is exactly
+   the arch's 10:11, so cover shows it whole and no crop happens. Uncomment and
+   set a value here only if you want it framed differently after seeing it.
+@media (min-width: 761px) {
+  .hero-arch .photo { object-position: center center }
+}
+*/
