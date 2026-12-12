@@ -869,7 +869,11 @@ h2.on-dark em { color: var(--peach-200) }
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(73, 33, 19, .10);
 }
-.plan-photo { position: relative; min-height: 520px; overflow: hidden }
+/* The five plan images are finished 1080x1350 creatives with the plan name,
+   duration and a headline set into the artwork. A cover crop into the 520px
+   frame would cut that copy off, so the frame takes the artwork's own 4:5
+   ratio and shows each one whole. 520px stays as the floor. */
+.plan-photo { position: relative; aspect-ratio: 1080 / 1350; min-height: 520px; overflow: hidden }
 .plan-photo .slot { padding: 0 32px }
 .plan-meta {
   position: absolute;
@@ -890,12 +894,23 @@ h2.on-dark em { color: var(--peach-200) }
   color: var(--rust-600);
 }
 .plan-meta-value { font-size: 15px; font-weight: 600; color: var(--brown-900) }
+
+/* The frosted DURATION | FOR card sits bottom left by default. Each plan
+   creative carries its own copy in a different corner, so two panels move the
+   card to the one corner their artwork leaves clear: Women's Health has a
+   caption along the bottom edge, Pre-Wedding has the plan name across the
+   lower half and its wordmark top left. */
+.plan-photo--meta-br .plan-meta { left: auto; right: 20px }
+.plan-photo--meta-tr .plan-meta { left: auto; right: 20px; bottom: auto; top: 20px }
 .plan-meta-divider { width: 1px; background: var(--line) }
 
 .plan-body {
   padding: 44px;
   display: flex;
   flex-direction: column;
+  justify-content: center;   /* the 4:5 photo sets the panel height, so the
+                                copy column centres against it rather than
+                                leaving all its slack at the bottom */
   gap: 18px;
 }
 .plan-eyebrow {
@@ -1619,7 +1634,14 @@ h2.on-dark em { color: var(--peach-200) }
 .doctor-photo .photo,
 .help-photo .photo,
 .footer-map .photo,
+.tile .photo,
 .plan-photo .photo { position: absolute; inset: 0; width: 100%; height: 100% }
+
+/* The women's wellness tile is the widest crop in the bento (roughly 2.6:1
+   against a 16:9 file), so a centred cover crop clips the heads. The faces are
+   in the upper half and the tile's own scrim and title cover the lower half,
+   so the crop is pinned to the top. */
+.b-ww .photo { object-position: center top }
 
 /* The hero file is 360x720 with the three women in the lower half and empty
    space above. A centred cover crop would cut the group off mid-torso, so the
