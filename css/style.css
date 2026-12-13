@@ -158,13 +158,18 @@ section[id],
 .marq { display: flex; width: max-content; animation: marq 48s linear infinite }
 .marq:hover { animation-play-state: paused }
 
-.lift { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out) }
+/* transform only. A tweened box-shadow repaints the element's whole bounding
+   box every frame for half a second; the lift reads the same with the shadow
+   swapping instantly under a moving card. */
+.lift { transition: transform .5s var(--ease-out) }
 .lift:hover { transform: translateY(-8px); box-shadow: var(--sh-hover) }
 
 .zoom [data-photo] { transition: transform 1.1s var(--ease-out) }
 .zoom:hover [data-photo] { transform: scale(1.07) }
 
-.btn { gap: 10px; transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast), filter var(--dur-fast) }
+/* filter stays: the brightness lift is the button's main hover signal.
+   box-shadow does not - it is the expensive half of the same effect. */
+.btn { gap: 10px; transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(73, 33, 19, .22); filter: brightness(1.06) }
 .btn .arr { transition: transform var(--dur-fast) var(--ease-out) }
 .btn:hover .arr { transform: translateX(5px) }
@@ -372,6 +377,16 @@ h2.on-dark em { color: var(--peach-200) }
   -webkit-backdrop-filter: blur(12px);
   padding: 14px var(--gutter);
 }
+/* A sticky blurred bar forces the compositor to re-sample what is behind it
+   on every scroll frame. Mobile is where that hurts, and where the effect is
+   least visible, so below 760px the header is simply opaque. */
+@media (max-width: 760px) {
+  .site-header {
+    background: rgba(44, 51, 56, .97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
 .header-inner {
   display: flex;
   align-items: center;
@@ -381,6 +396,18 @@ h2.on-dark em { color: var(--peach-200) }
 }
 /* Wordmark is one element, so it can be swapped for an image in one place */
 .brand { text-decoration: none; display: flex; flex-direction: column; gap: 2px }
+
+/* ESMER's logo file is dark ink on transparency, and both the header and the
+   footer sit on charcoal, so the mark is forced to white: brightness(0) flattens
+   it to solid black whatever the ink colour, then invert(1) lifts it to pure
+   white. Height is set, width follows, so the 238x81 file never distorts.
+   48px keeps the header the same height it was with the text wordmark. */
+.brand-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
 .brand-name {
   font-family: var(--serif);
   font-size: 30px;
@@ -847,7 +874,7 @@ h2.on-dark em { color: var(--peach-200) }
   color: var(--brown-900);
   border: 1px solid var(--line-strong);
   transition: background-color var(--dur-fast), color var(--dur-fast),
-              box-shadow var(--dur-fast), transform var(--dur-fast);
+              transform var(--dur-fast);
 }
 .tab:hover { transform: translateY(-2px) }
 /* Colour is never the only signal: the active tab also gains weight + shadow */
@@ -885,6 +912,15 @@ h2.on-dark em { color: var(--peach-200) }
   padding: 16px 20px;
   display: flex;
   gap: 22px;
+}
+/* Second blurred surface on the page, and it scrolls through the viewport
+   rather than sitting still. Same reasoning as the header: opaque on mobile. */
+@media (max-width: 760px) {
+  .plan-meta {
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 .plan-meta-cell { display: flex; flex-direction: column; gap: 2px }
 .plan-meta-label {
@@ -980,21 +1016,108 @@ h2.on-dark em { color: var(--peach-200) }
    12. Why ESMER
    -------------------------------------------------------------------------- */
 .s-why { padding: 80px var(--gutter) }
-.s-why .wrap { gap: 36px }
-.why-grid {
+/* .wrap is a plain block, so the heading-to-panel gap needs a formatting
+   context of its own. */
+.s-why .wrap { display: flex; flex-direction: column; gap: 36px }
+
+/* One feature panel: three bordered columns over a full-width brand band.
+   The shadow is static - nothing in this section transitions or animates
+   except the panel's single .rv reveal, so the section never repaints
+   while the page scrolls past it. */
+.why-panel {
+  background: var(--cream-50);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  box-shadow: var(--sh-rest);
+}
+
+/* gap: 0 on purpose - the 1px rules between columns are the separation. */
+.why-cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
 }
 .why-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  border-top: 2px solid var(--brown-700);
-  padding-top: 18px;
+  gap: 20px;
+  padding: 40px;
 }
-.why-col h3 { margin: 0; font-size: 18px; font-weight: 700; color: var(--brown-900) }
-.why-col p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft) }
+.why-col + .why-col { border-left: 1px solid var(--line) }
+
+.why-badge {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 50%;
+  background: var(--peach-200);
+  color: var(--rust-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Serif H3 here, so the points read as a statement rather than as a repeat
+   of the bold-sans headings used elsewhere on the page. */
+.why-col h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--brown-700);
+}
+.why-col p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* The fourth point carries one short line, so it is set as a brand band
+   across the foot of the panel rather than as a half-empty column. */
+.why-band {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--brown-700);
+  padding: 28px 40px;
+}
+.why-band .why-badge-band { color: var(--brown-700) }
+.why-band h3 {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--white);
+}
+.why-band p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--on-dark);
+}
+
+/* Tablet: one column, so the dividers turn horizontal. The band is already
+   full width and stays as it is. */
+@media (max-width: 1000px) {
+  .why-cols { grid-template-columns: minmax(0, 1fr) }
+  .why-col + .why-col { border-left: 0; border-top: 1px solid var(--line) }
+}
+/* Mobile: tighter padding, and the band stacks icon -> H3 -> body. */
+@media (max-width: 760px) {
+  .why-col { padding: 24px; gap: 16px }
+  .why-band {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+  }
+}
 
 /* --------------------------------------------------------------------------
    13. Technology (horizontal snap rail on charcoal)
@@ -1196,10 +1319,60 @@ h2.on-dark em { color: var(--peach-200) }
   line-height: 1;
 }
 .rating-text { font-size: 14px; line-height: 1.4; color: var(--ink-soft) }
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+.reviews-head-side { display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+
+/* Light-ground twin of .railbtn (the tech rail's buttons sit on charcoal). */
+.railbtn-light { border-color: var(--line-strong); color: var(--brown-700) }
+.railbtn-light:hover { background: var(--brown-700); color: var(--white) }
+.railbtn[disabled] { opacity: .32; cursor: default }
+.railbtn[disabled]:hover { background: transparent; color: var(--brown-700); transform: none }
+
+/* Pause/play: one button holding both icons. aria-pressed is the single
+   source of truth, so the label and the glyph can never disagree. */
+.railbtn-toggle [data-icon-play] { display: none }
+.railbtn-toggle[aria-pressed="true"] [data-icon-play] { display: block }
+.railbtn-toggle[aria-pressed="true"] [data-icon-pause] { display: none }
+.railbtn-toggle[hidden] { display: none }
+
+/* Reviews slider: native scroll snap, same technique as the tech rail.
+   flex-basis sets how many cards are in view; the card count itself never
+   needs a CSS change. align-items defaults to stretch, so every card in a
+   row is the same height and figcaption's margin-top:auto pins each
+   attribution to the base line. */
+.review-rail {
+  display: flex;
   gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clay-400) transparent;
+}
+.review-rail::-webkit-scrollbar { height: 6px }
+.review-rail::-webkit-scrollbar-thumb { background: var(--clay-400); border-radius: 6px }
+.review-rail > .review-card {
+  scroll-snap-align: start;
+  flex: 0 0 calc((100% - 40px) / 3);     /* 3 in view, 2 gaps of 20px */
+}
+
+.review-dots { display: flex; justify-content: center; gap: 4px }
+.review-dot {
+  width: 24px; height: 24px;             /* 24px hit area around a 9px dot */
+  padding: 0; border: 0; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.review-dot::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  transition: background-color var(--dur-fast), transform var(--dur-fast), border-color var(--dur-fast);
+}
+.review-dot[aria-current="true"]::before {
+  background: var(--brown-700);
+  border-color: var(--brown-700);
+  transform: scale(1.3);
 }
 .review-card {
   margin: 0;
@@ -1212,8 +1385,19 @@ h2.on-dark em { color: var(--peach-200) }
   gap: 16px;
 }
 .review-card blockquote { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink) }
-.review-card figcaption { font-size: 14px; font-weight: 600; color: var(--brown-700) }
+/* margin-top: auto pins the attribution to the card's base, so the three
+   cards' captions line up even though the quotes differ in length. */
+.review-card figcaption { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--brown-700) }
 .review-disclaimer { margin: 0; font-size: 13px; color: var(--muted) }
+
+/* 2 cards in view */
+@media (max-width: 1099px) {
+  .review-rail > .review-card { flex-basis: calc((100% - 20px) / 2) }
+}
+/* 1 card, with about 12% of the next one showing as a scroll affordance */
+@media (max-width: 760px) {
+  .review-rail > .review-card { flex-basis: 88% }
+}
 
 .cta-band {
   display: flex;
@@ -1414,6 +1598,7 @@ h2.on-dark em { color: var(--peach-200) }
 .footer-brand { display: flex; flex-direction: column; gap: 14px }
 .footer-wordmark { display: flex; flex-direction: column; gap: 3px }
 .footer-wordmark .brand-name { font-size: 32px }
+.footer-wordmark .brand-logo { height: 52px }
 .footer-blurb { margin: 0; font-size: 14px; line-height: 1.7; color: var(--on-dark-soft) }
 
 /* Social row - required by the plan doc, styled with the on-dark tokens */
@@ -1471,6 +1656,8 @@ h2.on-dark em { color: var(--peach-200) }
   color: var(--on-dark);
   padding: 0 12px;
 }
+/* The embed fills the 16:9 frame, so the frame keeps the radius and the size */
+.footer-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
 .footer-directions {
   color: var(--peach-200);
   text-decoration: none;

@@ -29,11 +29,12 @@
    2. index.html: replace GTM-XXXXXXX with the live container ID. It appears
       twice - the <script> in <head> and the <noscript> iframe after <body>.
 
-   3. Logo: the header and footer show a type wordmark, as approved in the
-      design. Each is wrapped in a single element (a.brand and
-      .footer-wordmark), so swapping to an image means replacing the contents
-      of that one element with <img src="images/esmerlogo.webp" ...>.
-      A dark-ground version is linked in the footer comment in index.html.
+   3. Logo: the header and footer show images/esmerlogo.webp. That file is
+      dark ink on transparency and both grounds are charcoal, so .brand-logo
+      forces it to white with filter: brightness(0) invert(1). ESMER also
+      publish a dark-ground file, but it is 180x64 against this one's 238x81
+      and renders softer at the same height, so it is not used.
+      The original type wordmark is kept in a comment beside each logo.
 
    --------------------------------------------------------------------------
    DEPLOY
@@ -275,6 +276,251 @@
     var next = $('[data-rail-next]');
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });
+  }
+
+  /* ======================================================================
+     5b. Reviews slider - native scroll snap, prev/next, dots, autoplay
+     Same technique as the technology rail: no library, no marquee. The card
+     count lives in the HTML and in one CSS flex-basis, so adding reviews
+     needs no change here.
+
+     Autoplay is a single setTimeout chain, never an interval: every state
+     change re-runs schedule(), which clears the pending timer and sets a new
+     one only if nothing is blocking. That way there is only ever one timer
+     alive and "paused" is derived, not tracked in a second flag.
+     ====================================================================== */
+  function initReviewRail() {
+    var rail = $('[data-review-rail]');
+    if (!rail) return;
+
+    var cards = $$('.review-card', rail);
+    if (!cards.length) return;
+
+    var prev    = $('[data-reviews-prev]');
+    var next    = $('[data-reviews-next]');
+    var dotsBox = $('[data-review-dots]');
+    var dots    = [];
+
+    /* One card plus one gap. Measured, not assumed, so it stays right at
+       every breakpoint and after a resize. */
+    var cardStep = function () {
+      if (cards.length > 1) return cards[1].offsetLeft - cards[0].offsetLeft;
+      return cards[0].offsetWidth;
+    };
+
+    var maxScroll = function () { return rail.scrollWidth - rail.clientWidth; };
+    var overflows = function () { return maxScroll() > 2; };
+
+    var scrollTo = function (left) {
+      rail.scrollTo({ left: left, behavior: reduceMotion() ? 'instant' : 'smooth' });
+    };
+
+    var step = function (direction) {
+      rail.scrollBy({
+        left: direction * cardStep(),
+        behavior: reduceMotion() ? 'instant' : 'smooth'
+      });
+    };
+
+    if (dotsBox) {
+      cards.forEach(function (card, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'review-dot';
+        dot.setAttribute('aria-label', 'Go to review ' + (i + 1));
+        dot.addEventListener('click', function () {
+          scrollTo(card.offsetLeft - cards[0].offsetLeft);
+          noteInteraction();
+        });
+        dotsBox.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    var sync = function () {
+      var endReached = rail.scrollLeft >= maxScroll() - 2;
+      var index = endReached
+        ? cards.length - 1
+        : Math.round(rail.scrollLeft / cardStep());
+
+      if (index < 0) index = 0;
+      if (index > cards.length - 1) index = cards.length - 1;
+
+      dots.forEach(function (dot, i) {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+
+      if (prev) prev.disabled = rail.scrollLeft <= 2;
+      if (next) next.disabled = endReached;
+
+      /* Nothing to scroll: the dots would be a row of dead controls. */
+      if (dotsBox) dotsBox.hidden = !overflows();
+    };
+
+    /* ---- autoplay -------------------------------------------------- */
+
+    var SLIDE_MS       = 5000;   // one card every 5s
+    var INTERACTION_MS = 8000;   // hands-off window after the visitor acts
+
+    var section = rail.closest ? rail.closest('.s-reviews') : null;
+    var toggle  = $('[data-reviews-toggle]');
+
+    var timer        = null;
+    var userPaused   = false;    // sticky: only the play button clears it
+    var pointerOver  = false;
+    var focusInside  = false;
+    var onScreen     = false;
+    var suspendUntil = 0;        // timestamp; set by any manual interaction
+
+    /* Reduced motion never autoplays, and neither does a rail whose cards all
+       fit: there would be nothing to scroll to. */
+    var canAutoplay = function () {
+      return !reduceMotion() && cards.length > 1 && overflows();
+    };
+
+    var blocked = function () {
+      return !canAutoplay() || userPaused || pointerOver ||
+             focusInside || !onScreen || document.hidden;
+    };
+
+    var stopTimer = function () {
+      if (timer) { window.clearTimeout(timer); timer = null; }
+    };
+
+    var syncToggle = function () {
+      if (!toggle) return;
+      toggle.hidden = !cards.length || !overflows();
+      /* Under reduced motion the control is shown but inert, so it never
+         offers to start something the visitor has asked not to see. */
+      toggle.disabled = reduceMotion();
+      var paused = userPaused || reduceMotion();
+      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggle.setAttribute('aria-label', paused ? 'Play reviews' : 'Pause reviews');
+    };
+
+    var schedule = function () {
+      stopTimer();
+      if (!blocked()) {
+        var remaining = suspendUntil - Date.now();
+        timer = window.setTimeout(tick, remaining > 0 ? remaining : SLIDE_MS);
+      }
+      /* Autoplaying: silence the region, or a screen reader narrates it every
+         5s. Paused: let it announce, since the visitor is driving. */
+      rail.setAttribute('aria-live', timer ? 'off' : 'polite');
+      syncToggle();
+    };
+
+    function tick() {
+      timer = null;
+      if (blocked()) { schedule(); return; }
+      if (rail.scrollLeft >= maxScroll() - 2) scrollTo(0);   // loop to the first
+      else step(1);
+      schedule();
+    }
+
+    /* Any manual use buys the visitor INTERACTION_MS of stillness. */
+    var noteInteraction = function () {
+      suspendUntil = Date.now() + INTERACTION_MS;
+      schedule();
+    };
+
+    /* ---- wiring ------------------------------------------------------ */
+
+    if (prev) prev.addEventListener('click', function () { step(-1); noteInteraction(); });
+    if (next) next.addEventListener('click', function () { step(1); noteInteraction(); });
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        if (reduceMotion()) return;
+        userPaused = !userPaused;
+        schedule();
+      });
+    }
+
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); noteInteraction(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); noteInteraction(); }
+    });
+
+    /* Mouse only. On touch, pointerenter fires on tap and the matching
+       pointerleave is not guaranteed, which would leave the rail hovered
+       for good and autoplay dead on phones. Touch is covered below by the
+       INTERACTION_MS window instead. */
+    var hover = function (over) {
+      return function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        pointerOver = over;
+        schedule();
+      };
+    };
+    rail.addEventListener('pointerenter', hover(true));
+    rail.addEventListener('pointerleave', hover(false));
+
+    /* Touch and drag both start with a pointerdown on the rail. */
+    rail.addEventListener('pointerdown', noteInteraction);
+    rail.addEventListener('touchstart', noteInteraction, { passive: true });
+
+    /* Focus inside the section pauses it, with one carve-out: the rail's own
+       controls. A mouse click leaves focus sitting on the button that was
+       pressed, so counting those would stop the rail for good after a single
+       click on Next - and the play button could never restart it. Using them
+       already buys INTERACTION_MS of stillness, which is the real intent. */
+    var isOwnControl = function (el) {
+      if (!el) return false;
+      if (el === toggle || el === prev || el === next) return true;
+      return !!(el.classList && el.classList.contains('review-dot'));
+    };
+    var focusPauses = function (el) {
+      return !!(el && section && section.contains(el) && !isOwnControl(el));
+    };
+
+    if (section) {
+      section.addEventListener('focusin', function (e) {
+        focusInside = focusPauses(e.target);
+        schedule();
+      });
+      section.addEventListener('focusout', function (e) {
+        focusInside = focusPauses(e.relatedTarget);
+        schedule();
+      });
+    }
+
+    document.addEventListener('visibilitychange', schedule);
+
+    if (section && window.IntersectionObserver) {
+      new window.IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { onScreen = entry.isIntersecting; });
+        schedule();
+      }, { threshold: 0.2 }).observe(section);
+    } else {
+      onScreen = true;                      // no observer: treat it as visible
+    }
+
+    /* One sync per frame while scrolling, instead of one per scroll event.
+       passive: true tells the browser this handler will never preventDefault,
+       so it can commit the scroll without waiting on JS. */
+    var queued = false;
+    rail.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; sync(); });
+    }, { passive: true });
+
+    /* Resize fires in bursts; coalesce to one measure per frame. */
+    var resizeQueued = false;
+    window.addEventListener('resize', function () {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      window.requestAnimationFrame(function () {
+        resizeQueued = false;
+        sync();
+        schedule();
+      });
+    }, { passive: true });
+
+    sync();
+    schedule();
   }
 
   /* ======================================================================
@@ -624,9 +870,19 @@
   syncHeroBookTarget();
   initPlanTabs();
   initRail();
+  initReviewRail();
   initPlanEnquiry();
   initClickTracking();
   $$('form.lead-form').forEach(initForm);
 
-  window.addEventListener('resize', syncHeroBookTarget);
+  /* Same treatment as the rail's: one call per frame, never scroll-blocking. */
+  var heroResizeQueued = false;
+  window.addEventListener('resize', function () {
+    if (heroResizeQueued) return;
+    heroResizeQueued = true;
+    window.requestAnimationFrame(function () {
+      heroResizeQueued = false;
+      syncHeroBookTarget();
+    });
+  }, { passive: true });
 })();
