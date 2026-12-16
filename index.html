@@ -16,18 +16,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
 
-<!-- HERO LCP IMAGE: the three-women brand shoot. 16 KB, well inside the
-     120 KB mobile budget. Preloaded so it starts downloading before the
-     stylesheet has finished parsing.
+<!-- HERO LCP IMAGE: the three-women brand shoot, images/hero-trio.png.
+     WARNING: this file is 1536x1024 and 2.0 MB - about 17x the 120 KB mobile
+     budget this page was built to. It is the LCP element and it is preloaded,
+     so it is the first thing every visitor waits for. Export it as WebP at the
+     size the arch actually paints (about 620x680 at 1440px, 2x for retina) and
+     this drops to roughly 60-90 KB. Preloaded so it starts downloading before
+     the stylesheet has finished parsing.
      The mobile file is currently used at EVERY width, so this preload is
      deliberately unconditional - adding media="(max-width: 760px)" now would
      stop desktop preloading its own LCP image. -->
-<link rel="preload" as="image" href="images/esmer-mob.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-trio.png" fetchpriority="high">
 
 <!-- WHEN images/esmer-hero-desktop.webp (800x880) ARRIVES: delete the preload
      above, uncomment the two below, and swap the hero <img> for the <picture>
      block marked in the hero section.
-<link rel="preload" as="image" href="images/esmer-mob.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-trio.png" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/esmer-hero-desktop.webp" media="(min-width: 761px)" fetchpriority="high">
 -->
 
@@ -176,28 +180,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-media in dly-30">
       <div class="hero-arch">
         <!-- LCP element: never lazy-loaded, never opacity-hidden.
-             The supplied file is 360x720 with the subject in the lower half,
-             so the arch crop is pinned to the bottom in css/style.css. At the
-             arch's 10:11 ratio this shows the image from 45% down to its
-             bottom edge, which clears the tallest head by ~11% of the file
-             height - no face is cropped at any viewport width.
+             The file on disk is 1536x1024 (landscape 3:2), NOT the 360x720
+             portrait the CSS comment beside `.hero-arch .photo` still
+             describes. Because the file is wider than the arch's 10:11, cover
+             scales it to the arch's HEIGHT: the full height is shown and the
+             crop is purely horizontal, so the `bottom` half of
+             `object-position: center bottom` has no effect here. `center` is
+             what frames it, and it leaves all three faces inside the arch at
+             every width - the group is centred in the file.
 
              WHEN images/esmer-hero-desktop.webp (800x880) ARRIVES, replace the
              <img> below with this, and switch the preloads in <head>:
         <picture>
           <source srcset="images/esmer-hero-desktop.webp" media="(min-width: 761px)"
                   width="800" height="880">
-          <img class="photo kb" data-photo src="images/esmer-mob.webp"
-               width="360" height="720"
-               alt="Three women photographed for ESMER Skin &amp; Wellness, Kolkata"
+          <img class="photo kb" data-photo src="images/hero-trio.png"
+               width="1536" height="1024"
+               alt="Three women from ESMER's brand shoot"
                fetchpriority="high" decoding="async">
         </picture>
              800x880 is exactly the arch's 10:11, so cover will show that file
              whole with no crop. Set its object-position only if you want it
              framed differently - see the commented hook in css/style.css. -->
-        <img class="photo kb" data-photo src="images/esmer-mob.webp"
-             width="360" height="720"
-             alt="Three women photographed for ESMER Skin &amp; Wellness, Kolkata"
+        <img class="photo kb" data-photo src="images/hero-trio.png"
+             width="1536" height="1024"
+             alt="Three women from ESMER's brand shoot"
              fetchpriority="high" decoding="async">
       </div>
 
@@ -1263,13 +1270,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- RESTORE when ESMER confirms: The seasonal plans above show their price up front. [Consultation fee: &#8377;X] -->
         </details>
 
-        <details class="faq-item">
+        <!-- <details class="faq-item">
           <summary>Can I pay in instalments?
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
           <p>Your care advisor can explain the payment options when you book.</p>
-          <!-- RESTORE when ESMER confirms: [EMI is available on selected plans, such as the Pre-Wedding Skin Plan and laser hair reduction. ESMER to confirm before launch.] -->
-        </details>
+        </details> -->
       </div>
 
       <div class="faq-group">

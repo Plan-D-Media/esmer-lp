@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you &mdash; your consultation request is in | ESMER Skin &amp; Wellness</title>
+<meta name="description" content="Your consultation request has reached ESMER Skin & Wellness, Park Street, Kolkata. A care advisor will call you shortly to confirm your appointment.">
+
+<!-- A conversion page must never be indexed: if it ranks, people land here
+     without filling the form and every visit counts as a lead. noindex is
+     the whole reason this is safe to use as a Google Ads conversion page. -->
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/webp" href="images/favicon-esmer.webp">
+<link rel="apple-touch-icon" href="images/favicon-esmer.webp">
+
+<!-- Fonts (DESIGN.md section 3) - same two families as the landing page, so
+     they are served from cache for anyone arriving from the form. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/thank-you.css">
+
+<!-- Google Tag Manager: replace GTM-XXXXXXX with the live container ID.
+     MUST be the same container as index.html, or the conversion fires in a
+     container that has no Google Ads tag in it. -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');
+</script>
+<!-- End Google Tag Manager -->
+</head>
+
+<body id="top">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="prog" aria-hidden="true"></div>
+
+<!-- =========================================================
+     HEADER - same sticky charcoal bar as the landing page.
+     The logo links back to index.html, not #top, because there is
+     nothing above this page to scroll to.
+     ========================================================= -->
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="images/esmerlogo.webp" width="238" height="81"
+           alt="ESMER Skin &amp; Wellness" fetchpriority="high" decoding="async">
+    </a>
+    <a class="btn header-call" href="tel:+913369021000" data-track="call_click" data-location="thankyou_header">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"></path>
+      </svg>
+      Call 033 6902 1000
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- =========================================================
+     1. CONFIRMATION
+     ========================================================= -->
+<section class="s-thanks" aria-labelledby="thanks-title">
+  <div class="thanks-inner">
+
+    <span class="thanks-seal in" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#773B27" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="thanks-tick" d="M20 6L9 17l-5-5"></path>
+      </svg>
+    </span>
+
+    <p class="eyebrow eyebrow-rule in" style="animation-delay:.08s">
+      <span class="rule"></span>REQUEST RECEIVED<span class="rule"></span>
+    </p>
+
+    <!-- data-thanks-name is replaced with ", <first name>" when the form
+         passed a name through. Written with textContent, never innerHTML. -->
+    <h1 class="thanks-title in" id="thanks-title" style="animation-delay:.14s">
+      Thank you<span data-thanks-name></span>,<br><em>we have your request.</em>
+    </h1>
+
+    <p class="thanks-lede in" style="animation-delay:.2s">
+      A care advisor from ESMER will call you <strong>within clinic hours</strong> to
+      confirm your appointment and answer anything you want to ask first.
+      Nothing is charged and nothing is booked until you have spoken to us.
+    </p>
+
+    <!-- Echoes back what the visitor chose, so the page reads as a real
+         receipt rather than a generic wall. Filled by the script at the foot
+         of this file; stays hidden when the form sent nothing. -->
+    <ul class="thanks-chips" data-thanks-chips>
+      <li class="thanks-chip" data-chip="concern" hidden>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+        <span>Enquiry: <b data-chip-value></b></span>
+      </li>
+      <li class="thanks-chip" data-chip="timing" hidden>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span>Preferred timing: <b data-chip-value></b></span>
+      </li>
+      <li class="thanks-chip" data-chip="plan" hidden>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.2 5.6.7-4.2 3.9 1.1 5.7L12 15.8 7.1 18.5l1.1-5.7L4 8.9l5.6-.7z"></path></svg>
+        <span>Plan: <b data-chip-value></b></span>
+      </li>
+    </ul>
+
+    <div class="thanks-actions in" style="animation-delay:.26s">
+      <a class="btn btn-primary" href="tel:+913369021000" data-track="call_click" data-location="thankyou_hero">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"></path>
+        </svg>
+        Speak to us now
+      </a>
+      <a class="btn btn-outline" href="https://wa.me/919147770234" target="_blank" rel="noopener" data-track="whatsapp_click" data-location="thankyou_hero">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.3A8.5 8.5 0 1 1 21 11.5z"></path>
+        </svg>
+        Message on WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     2. WHAT HAPPENS NEXT
+     ========================================================= -->
+<section class="s-next" aria-labelledby="next-title">
+  <div class="next-head rv">
+    <p class="eyebrow">WHAT HAPPENS NEXT</p>
+    <h2 id="next-title">Three steps, <em>no surprises</em></h2>
+  </div>
+
+  <ol class="next-steps stag">
+    <li class="next-step">
+      <span class="next-num" aria-hidden="true">1</span>
+      <div>
+        <p class="next-when">STEP ONE</p>
+        <p class="next-title">We call you back</p>
+        <p class="next-body">
+          A care advisor rings the number you gave us, confirms what you are
+          looking for, and offers you a slot that suits your day.
+        </p>
+      </div>
+    </li>
+    <li class="next-step">
+      <span class="next-num" aria-hidden="true">2</span>
+      <div>
+        <p class="next-when">STEP TWO</p>
+        <p class="next-title">You meet the doctor</p>
+        <p class="next-body">
+          Your consultation is with a WBMC-registered doctor who assesses your
+          skin, hair or concern in person. No technician-led sales pitch.
+        </p>
+      </div>
+    </li>
+    <li class="next-step">
+      <span class="next-num" aria-hidden="true">3</span>
+      <div>
+        <p class="next-when">STEP THREE</p>
+        <p class="next-title">You get a written plan</p>
+        <p class="next-body">
+          Sessions, timelines and costs, written for you and explained before
+          anything begins. You decide what to go ahead with.
+        </p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- =========================================================
+     3. MEANWHILE
+     ========================================================= -->
+<section class="s-meanwhile" aria-labelledby="meanwhile-title">
+  <div class="meanwhile-inner">
+
+    <div class="meanwhile-copy rv">
+      <p class="eyebrow">IN THE MEANTIME</p>
+      <h2 id="meanwhile-title">Would you rather <em>not wait?</em></h2>
+      <p class="meanwhile-note">
+        If your question is urgent, or you would like a slot in the next day or
+        two, calling is the quickest way to get one. Our front desk can see the
+        doctors' diaries live.
+      </p>
+      <p class="meanwhile-note">
+        Keep an eye on your phone: our number may show as an unknown Kolkata
+        landline.
+      </p>
+    </div>
+
+    <div class="meanwhile-cards">
+      <a class="meanwhile-card lift" href="tel:+913369021000" data-track="call_click" data-location="thankyou_meanwhile">
+        <span class="meanwhile-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"></path></svg>
+        </span>
+        <p class="meanwhile-label">CALL THE CLINIC</p>
+        <p class="meanwhile-value">033 6902 1000</p>
+        <p class="meanwhile-sub">Front desk, 10 am &ndash; 8 pm</p>
+      </a>
+
+      <a class="meanwhile-card lift" href="https://wa.me/919147770234" target="_blank" rel="noopener" data-track="whatsapp_click" data-location="thankyou_meanwhile">
+        <span class="meanwhile-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.3A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+        </span>
+        <p class="meanwhile-label">WHATSAPP US</p>
+        <p class="meanwhile-value">+91 91477 70234</p>
+        <p class="meanwhile-sub">Send a photo or a question</p>
+      </a>
+
+      <a class="meanwhile-card meanwhile-card--wide lift"
+         href="https://www.google.com/maps/search/?api=1&amp;query=6+Sarojini+Naidu+Sarani+Elgin+Kolkata+700017"
+         target="_blank" rel="noopener">
+        <span class="meanwhile-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+        </span>
+        <p class="meanwhile-label">VISIT US</p>
+        <p class="meanwhile-value">2nd Floor, 6 Sarojini Naidu Sarani, Elgin</p>
+        <p class="meanwhile-sub">Formerly Rawdon Street &middot; Kolkata 700017 &middot; Get directions</p>
+        <ul class="meanwhile-hours">
+          <li><span class="dot" aria-hidden="true"></span><b>Open every day</b></li>
+          <li><span class="dot" aria-hidden="true"></span>10 am &ndash; 8 pm</li>
+        </ul>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     4. REASSURANCE
+     ========================================================= -->
+<section class="s-assure" aria-labelledby="assure-title">
+  <h2 class="sr-only" id="assure-title">Why your request is in safe hands</h2>
+  <div class="assure-inner stag">
+
+    <div class="assure-item">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.4c0 4.4-3.1 8.4-7.5 9.6-4.4-1.2-7.5-5.2-7.5-9.6V6z"></path><path d="M9.2 12.2l2 2 3.6-3.8"></path></svg>
+      <p class="assure-title">Doctor-led, always</p>
+      <p class="assure-body">
+        Every plan at ESMER is written by a doctor registered with the West
+        Bengal Medical Council. A unit of Park Hospitals.
+      </p>
+    </div>
+
+    <div class="assure-item">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+      <p class="assure-title">Your details stay private</p>
+      <p class="assure-body">
+        Your enquiry goes to the ESMER care team only. We never sell or share
+        your number, and women's wellness enquiries are handled discreetly.
+      </p>
+    </div>
+
+    <div class="assure-item">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"></path></svg>
+      <p class="assure-title">No obligation</p>
+      <p class="assure-body">
+        The consultation is a conversation. You will be told what a treatment
+        costs and how long it takes before you commit to anything.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER - the landing page's footer. Every in-page anchor is
+     rewritten to index.html#... because those sections live there.
+     ========================================================= -->
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="footer-cta-copy">
+      <p class="footer-cta-title">While you wait, <em>see what we treat</em></p>
+      <p class="footer-cta-line">Doctor-led skin, hair, body and women's wellness care, off Park Street.</p>
+    </div>
+    <div class="footer-cta-actions">
+      <a class="btn btn-peach btn-peach-50" href="index.html#services">
+        Back to treatments
+        <svg class="arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <a class="btn btn-outline-peach" href="tel:+913369021000" data-track="call_click" data-location="thankyou_footer">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"></path></svg>
+        033 6902 1000
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-cols">
+    <div class="footer-brand">
+      <div class="footer-wordmark">
+        <img class="brand-logo" src="images/esmerlogo.webp" width="238" height="81"
+             alt="ESMER Skin &amp; Wellness" loading="lazy" decoding="async">
+      </div>
+      <p class="footer-blurb">
+        A unit of Park Hospitals. Skin, hair, body and women's wellness care led by WBMC-registered doctors.
+      </p>
+      <div class="footer-social">
+        <a class="social-link" href="https://www.instagram.com/esmerskinandwellness" target="_blank" rel="noopener" aria-label="ESMER on Instagram">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="0.6"></circle>
+          </svg>
+        </a>
+        <a class="social-link" href="https://www.facebook.com/esmerskinandwellness/" target="_blank" rel="noopener" aria-label="ESMER on Facebook">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path>
+          </svg>
+        </a>
+        <a class="social-link" href="https://www.youtube.com/@esmerskinandwellness" target="_blank" rel="noopener" aria-label="ESMER on YouTube">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect>
+            <path d="M10.5 9.5l4 2.5-4 2.5z"></path>
+          </svg>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/company/esmer-skin-wellness/" target="_blank" rel="noopener" aria-label="ESMER on LinkedIn">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="On the main page">
+      <p class="footer-label">ON THE MAIN PAGE</p>
+      <a class="footer-link" href="index.html#services">Treatments</a>
+      <a class="footer-link" href="index.html#plans">Seasonal plans</a>
+      <a class="footer-link" href="index.html#technology">Our technology</a>
+      <a class="footer-link" href="index.html#doctors">Our doctors</a>
+      <a class="footer-link" href="index.html#faq">FAQs</a>
+    </nav>
+
+    <div class="footer-col">
+      <p class="footer-label">CONTACT</p>
+      <a class="footer-link footer-link-peach" href="tel:+913369021000" data-track="call_click" data-location="thankyou_footer_contact">Call 033 6902 1000</a>
+      <a class="footer-link footer-link-peach" href="https://wa.me/919147770234" target="_blank" rel="noopener" data-track="whatsapp_click" data-location="thankyou_footer_contact">WhatsApp +91 91477 70234</a>
+      <a class="footer-link footer-link-peach" href="mailto:hello@esmerskin.com">hello@esmerskin.com</a>
+      <p class="footer-hours">Open every day &middot; 10 am &ndash; 8 pm</p>
+    </div>
+
+    <div class="footer-visit">
+      <p class="footer-label">VISIT US</p>
+      <p class="footer-address">
+        2nd Floor, 6 Sarojini Naidu Sarani<br>
+        (Formerly Rawdon Street), Elgin<br>
+        Kolkata, West Bengal 700017
+      </p>
+      <div class="footer-map">
+        <iframe
+          src="https://www.google.com/maps?q=ESMER+Skin+%26+Wellness,+6+Sarojini+Naidu+Sarani,+Elgin,+Kolkata+700017&amp;output=embed"
+          title="Map showing ESMER Skin &amp; Wellness, 6 Sarojini Naidu Sarani, Kolkata"
+          width="100%" style="border:0" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a class="footer-directions" href="https://www.google.com/maps/search/?api=1&amp;query=6+Sarojini+Naidu+Sarani+Elgin+Kolkata+700017" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <div class="footer-legal-inner">
+      <p class="footer-disclaimer">
+        The information on this page is general and does not replace a consultation with a doctor. Treatment suitability is decided after assessment, and results vary between individuals. All doctors listed are registered with the West Bengal Medical Council.
+      </p>
+      <div class="footer-legal-row">
+        <span>&copy; 2026 ESMER Skin &amp; Wellness, a unit of Park Hospitals. All rights reserved.</span>
+        <span class="footer-legal-links">
+          <a href="https://esmerskin.com/privacy-policy/" target="_blank" rel="noopener" data-privacy-link>Privacy policy</a>
+          <a href="https://esmerskin.com/terms-and-conditions/" target="_blank" rel="noopener" data-terms-link>Terms &amp; conditions</a>
+          <a href="https://esmerskin.com/privacy-policy/" target="_blank" rel="noopener" data-privacy-link>Consent &amp; data use</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     PAGE SCRIPT
+     Deliberately inline and tiny: this page does not need js/script.js (no
+     forms, no tabs, no rails to drive).
+
+     It does two things:
+       1. Personalises the confirmation from the lead summary js/script.js
+          left in sessionStorage just before the redirect.
+       2. Pushes `lead_confirmed` to dataLayer for the conversion tag.
+
+     WHY sessionStorage AND NOT THE QUERY STRING: the visitor's name is
+     personal and their concern is health information. In the URL both would
+     land in GA4's page-path reports, in the referrer sent to every third
+     party, and in the server's access log. The URL therefore stays clean -
+     which also makes a Page-Path conversion trigger easy to write.
+     A query string is still read as a fallback, so the page can be opened
+     by hand for testing: thank-you.html?name=Priya&concern=Skin
+
+     SECURITY: every value, from either source, is written with textContent,
+     never innerHTML, and is whitelisted and length-capped first, so neither
+     a crafted link nor tampered storage can inject markup or script.
+
+     --------------------------------------------------------------------
+     GTM: HOW TO FIRE THE CONVERSION FROM THIS PAGE
+     --------------------------------------------------------------------
+     Either trigger works. Pick ONE:
+
+       A. Custom Event trigger, event name `lead_confirmed`  (recommended)
+          Reads form_id / concern / timing / plan straight off the push below
+          as dataLayer variables, so the conversion carries the same detail
+          the sheet has.
+
+       B. Page View trigger, Page Path contains /thank-you
+          Simpler, but no lead detail attached.
+
+     >>> DO NOT ALSO KEEP A CONVERSION ON `form_submit` <<<
+     js/script.js still pushes form_submit on the landing page a moment before
+     the redirect. That event is useful as a GA4 engagement event, but if the
+     SAME Google Ads conversion action is attached to both form_submit and
+     this page, every lead is counted twice and your cost-per-lead reads half
+     of what it really is. Attach the Google Ads conversion to ONE of them.
+     ========================================================================== */ -->
+<script>
+(function () {
+  'use strict';
+
+  /* The summary js/script.js stored, with the query string as a fallback so
+     the page can be previewed by hand. Storage is read once and then left
+     alone: a refresh should still show the same confirmation. */
+  var LEAD_STORE = 'esmer_lead';
+  var params = new URLSearchParams(window.location.search);
+  var lead = {};
+  try { lead = JSON.parse(sessionStorage.getItem(LEAD_STORE) || '{}') || {}; } catch (e) { lead = {}; }
+
+  function field(key) {
+    return lead[key] || params.get(key) || '';
+  }
+
+  /* Keep only what we are willing to print: letters, digits, spaces and a
+     short list of punctuation the form's own option labels use. Everything
+     else is dropped, and the result is capped. */
+  function clean(raw, max) {
+    return String(raw || '')
+      .replace(/[^\p{L}\p{N} '’\-&(),.–—]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, max || 80);
+  }
+
+  /* 1. "Thank you, Priya," - first name only, so a full legal name does not
+        run the headline onto a third line. */
+  var name = clean(field('name'), 60).split(' ')[0] || '';
+  if (name) {
+    var slot = document.querySelector('[data-thanks-name]');
+    if (slot) slot.textContent = ', ' + name;
+    document.title = 'Thank you, ' + name + ' | ESMER Skin & Wellness';
+  }
+
+  /* 2. Receipt chips */
+  var values = {
+    concern: clean(field('concern'), 80),
+    timing:  clean(field('timing'), 60),
+    plan:    clean(field('plan'), 60)
+  };
+  var shown = 0;
+  Object.keys(values).forEach(function (key) {
+    if (!values[key]) return;
+    var chip = document.querySelector('[data-chip="' + key + '"]');
+    if (!chip) return;
+    chip.querySelector('[data-chip-value]').textContent = values[key];
+    chip.hidden = false;
+    shown++;
+  });
+  if (shown) {
+    var list = document.querySelector('[data-thanks-chips]');
+    if (list) list.setAttribute('data-active', 'true');
+  }
+
+  /* 3. The conversion push. Fires on every load of this page, which is the
+        point: this page is reachable only by completing the form. */
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'lead_confirmed',
+    form_id: clean(field('form_id'), 20),
+    concern: values.concern,
+    timing: values.timing,
+    plan: values.plan
+  });
+
+  /* 4. Call and WhatsApp clicks on this page, same event names the landing
+        page uses, so the existing GTM triggers pick them up unchanged. */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!el) return;
+    var kind = el.getAttribute('data-track');
+    if (kind !== 'call_click' && kind !== 'whatsapp_click') return;
+    window.dataLayer.push({ event: kind, location: el.getAttribute('data-location') || '' });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1830,9 +1830,16 @@ h2.on-dark em { color: var(--peach-200) }
    so the crop is pinned to the top. */
 .b-ww .photo { object-position: center top }
 
-/* The hero file is 360x720 with the three women in the lower half and empty
-   space above. A centred cover crop would cut the group off mid-torso, so the
-   crop is pinned to the bottom of the arch. */
+/* The hero file (images/hero-trio.png) is 1536x1024 - landscape 3:2, with the
+   three women centred in the frame. That is WIDER than the arch's 10:11, so
+   cover scales it to the arch's HEIGHT: the full height of the file is shown
+   and the crop is entirely horizontal, trimming roughly 19% off each side.
+   The `bottom` below therefore has no effect on this file - there is no
+   vertical overflow left to position. `center` is what does the framing, and
+   it keeps all three faces well inside the arch at every viewport width
+   (checked at 1440px and 390px), because the group is centred in the file.
+   `bottom` is kept only so a future portrait file taller than 10:11 still
+   lands the right way up. */
 .hero-arch .photo { object-position: center bottom }
 
 /* WHEN images/esmer-hero-desktop.webp (800x880) ARRIVES: that file is exactly

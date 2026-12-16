@@ -8,9 +8,38 @@
    --------------------------------------------------------------------------
    1. CONFIG below is the only block you need to touch in this file.
         LEAD_WEBHOOK_URL  the agency's Google Apps Script sheet webhook.
-                          Until this is set, the form will NOT send and the
-                          visitor is asked to call instead. Set it (even to a
-                          test deployment) to exercise the success state.
+                          Live deployment (both forms post here):
+                            https://script.google.com/macros/s/AKfycbx0Od1rp_0fIZYVs7-fnE2TFhuF5hIETn57CojRtS9E6EC7NyDPlqg0KPJ0NS2GBT9V/exec
+                          Each lead is appended to the "Leads" sheet of the
+                          bound spreadsheet, and the notification email goes
+                          out from plandleadtest@gmail.com (the Google account
+                          that owns the script).
+                          The webhook answers with JSON:
+                            { "ok": true }
+                            { "ok": false, "error": "invalid" | "no_consent" | "server" }
+                          Only { "ok": true } shows the success card and
+                          pushes form_submit. Anything else - an error reply,
+                          a network failure, a reply that is not JSON - keeps
+                          the "please call 033 6902 1000" message, so a lead
+                          is never counted twice or lost silently.
+                          AFTER ANY CHANGE TO THE APPS SCRIPT: redeploy it as
+                          a NEW VERSION (Deploy > Manage deployments > edit >
+                          Version: New version). Saving the code alone does
+                          nothing to the live /exec URL - the old version
+                          keeps answering. Keep the same deployment so the URL
+                          above stays valid; a brand-new deployment gives a
+                          new URL that must be pasted into CONFIG.
+                          If this is ever blanked out, the form will NOT send
+                          and the visitor is asked to call instead.
+        THANKYOU_URL      where a successful lead is sent. Every accepted
+                          submission, from BOTH forms, redirects here - it is
+                          the Google Ads / GA4 conversion page. It must stay
+                          noindex (thank-you.html already is), or it can rank,
+                          collect visits from people who never filled the
+                          form, and inflate the conversion count.
+                          Relative to index.html, so a subfolder install keeps
+                          working. Change it only if the file is renamed or
+                          moved; a full https:// URL is fine too.
         OTP_ENABLED       leave false until an SMS provider is wired up.
                           While false the form submits without a code,
                           otp_verified is sent as "false", and the
@@ -70,11 +99,21 @@
    event name, then attach tags:
 
      form_submit      {form_id, concern, timing, plan}
-                      Fires ONLY after the webhook returns success, so it
-                      counts real leads, not attempts.
-                      -> Google Ads conversion (primary, "Submit lead form")
+                      Pushed from THIS page the moment the webhook accepts
+                      the lead, just before the redirect to thank-you.html.
                       -> GA4 event "generate_lead"
                       -> Meta Pixel "Lead"
+     lead_confirmed   {form_id, concern, timing, plan}
+                      Pushed by thank-you.html on load. Same detail, one
+                      navigation later.
+                      -> Google Ads conversion (primary, "Submit lead form")
+
+     ATTACH THE GOOGLE ADS CONVERSION TO ONE OF THOSE TWO, NEVER BOTH.
+     They describe the same lead. Wiring the same conversion action to
+     form_submit AND lead_confirmed (or to a Page View on /thank-you.html)
+     double-counts every lead and halves the reported cost per lead.
+     lead_confirmed is the safer of the two: a page load is harder to lose
+     than a push that races a navigation.
      call_click       {location}
                       -> Google Ads conversion (secondary)
                       -> GA4 event "call_click"; Meta Pixel "Contact"
@@ -96,7 +135,8 @@
      CONFIG - the only block to edit
      ====================================================================== */
   var CONFIG = {
-    LEAD_WEBHOOK_URL: '',
+    LEAD_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbx0Od1rp_0fIZYVs7-fnE2TFhuF5hIETn57CojRtS9E6EC7NyDPlqg0KPJ0NS2GBT9V/exec',
+    THANKYOU_URL: 'thank-you.html',
     OTP_ENABLED: false,
     OTP_SEND_URL: '',
     OTP_VERIFY_URL: '',
@@ -668,6 +708,31 @@
     return body;
   }
 
+  /* How long a successful submit may wait for GTM before the redirect
+     happens anyway. Long enough for a container to fire its tags, short
+     enough that nobody sits looking at a finished form. */
+  var REDIRECT_MAX_MS = 1200;
+
+  /* The lead detail the thank-you page prints and pushes to dataLayer.
+     It travels in sessionStorage, NOT in the query string, on purpose: the
+     name is personal and the concern is health information, and anything in
+     the URL would end up in GA4's page-path reports and in server logs.
+     Same origin, one navigation, so sessionStorage always survives the hop. */
+  var LEAD_STORE = 'esmer_lead';
+
+  function rememberLead(form, clean) {
+    var get = function (n) { return (form.elements[n] && form.elements[n].value) || ''; };
+    try {
+      sessionStorage.setItem(LEAD_STORE, JSON.stringify({
+        name: clean.name,
+        form_id: get('form_id'),
+        concern: get('concern'),
+        timing: get('timing'),
+        plan: get('plan')
+      }));
+    } catch (e) { /* private mode: the page falls back to generic copy */ }
+  }
+
   function showSuccess(form) {
     var fields = form.querySelector('[data-form-fields]');
     var success = form.querySelector('[data-form-success]');
@@ -707,17 +772,51 @@
         method: 'POST',
         body: leadBody(form, clean)   // sets the urlencoded content type, so no CORS preflight
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          // Only now is this a real lead
+        // No custom headers (URLSearchParams sets the urlencoded type on its
+        // own, so there is no CORS preflight) and the default redirect:
+        // 'follow', because Apps Script answers with a 302 to
+        // googleusercontent.com and the JSON only arrives after that hop.
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          // { ok: true } is the only success. { ok: false, error: ... },
+          // a network failure and a reply that is not JSON all fall through
+          // to the catch below, which keeps the "please call" message and
+          // pushes nothing.
+          if (!data || data.ok !== true) {
+            throw new Error('webhook: ' + ((data && data.error) || 'unknown'));
+          }
+          // Only now is this a real lead.
+
+          // The card is swapped in first so the form is visibly finished
+          // while the redirect is being arranged.
+          showSuccess(form);
+          rememberLead(form, clean);
+
+          // Exactly one redirect, whichever of the two paths gets there
+          // first. state.locked is left true, so nothing can be submitted
+          // again in the meantime.
+          var goToThankYou = function () {
+            if (state.redirected) return;
+            state.redirected = true;
+            window.location.assign(CONFIG.THANKYOU_URL || 'thank-you.html');
+          };
+
           push({
             event: 'form_submit',
             form_id: (form.elements.form_id && form.elements.form_id.value) || '',
             concern: (form.elements.concern && form.elements.concern.value) || '',
             timing: (form.elements.timing && form.elements.timing.value) || '',
-            plan: (form.elements.plan && form.elements.plan.value) || ''
+            plan: (form.elements.plan && form.elements.plan.value) || '',
+            // GTM calls this back once it has finished with the push, and
+            // after eventTimeout regardless. Any other consumer of dataLayer
+            // simply ignores the two extra keys.
+            eventCallback: goToThankYou,
+            eventTimeout: REDIRECT_MAX_MS
           });
-          showSuccess(form);
+
+          // Fallback for when GTM is not installed, is blocked by an ad
+          // blocker, or never calls back: the visitor still gets the page.
+          window.setTimeout(goToThankYou, REDIRECT_MAX_MS);
         })
         .catch(function (err) {
           console.warn('[ESMER] Lead submit failed:', err);
@@ -804,6 +903,7 @@
     formState.set(form, {
       startedAt: Date.now(),
       locked: false,
+      redirected: false,
       otpSent: false,
       otpVerified: false,
       messageNode: null

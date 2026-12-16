@@ -1,0 +1,444 @@
+/* ==========================================================================
+   ESMER Skin & Wellness - Thank-you / lead confirmation page
+   Loaded AFTER css/style.css, which supplies every token, the header, the
+   footer and the button set. Nothing here redefines those: this file only
+   adds what the confirmation page itself needs.
+
+   Same design system as the landing page (ESMER-DESIGN.md):
+     - warm cream grounds, brown/rust type, peach on dark
+     - serif display type, sans body
+     - brown-tinted elevation, never grey
+     - motion via the shared `rise` keyframe; style.css already disables all
+       animation under prefers-reduced-motion, so nothing is repeated here
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page-local tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --ty-seal: 108px;          /* diameter of the confirmation seal */
+  --ty-step-line: #E6D7C4;   /* the rule that threads the three steps */
+}
+
+/* --------------------------------------------------------------------------
+   2. Confirmation hero
+   A single cream band. The arch and the glow are decorative pseudo-elements,
+   so the markup stays clean and screen readers never meet them.
+   -------------------------------------------------------------------------- */
+.s-thanks {
+  position: relative;
+  overflow: hidden;
+  padding: 72px var(--gutter) 80px;
+  background:
+    radial-gradient(90% 120% at 50% -10%, var(--cream-50) 0%, var(--cream-100) 58%, var(--cream-100) 100%);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+/* Soft peach bloom behind the seal, and a wide ring echoing the arch motif */
+.s-thanks::before {
+  content: "";
+  position: absolute;
+  top: -340px;
+  left: 50%;
+  width: 760px;
+  height: 760px;
+  margin-left: -380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 214, 177, .55) 0%, rgba(250, 214, 177, 0) 68%);
+  pointer-events: none;
+}
+.s-thanks::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  border: 1px solid var(--ring-solid);
+  border-radius: 50%;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.thanks-inner {
+  position: relative;   /* above both decorations */
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* The seal: two static rings plus the drawn tick ------------------------- */
+.thanks-seal {
+  position: relative;
+  width: var(--ty-seal);
+  height: var(--ty-seal);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--sh-float);
+  flex: none;
+}
+.thanks-seal::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px dashed var(--ring-dashed);
+  border-radius: 50%;
+}
+.thanks-seal::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid var(--peach-200);
+  border-radius: 50%;
+}
+.thanks-seal svg {
+  position: relative;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+}
+
+/* The tick draws itself once. 46 is a little over the path length, so the
+   dash fully clears the stroke. */
+@keyframes tick {
+  from { stroke-dashoffset: 46 }
+  to   { stroke-dashoffset: 0 }
+}
+.thanks-tick {
+  stroke-dasharray: 46;
+  animation: tick 700ms var(--ease-out) 260ms both;
+}
+
+.thanks-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 1.06;
+  font-weight: 600;
+  color: var(--brown-700);
+  text-wrap: balance;
+}
+.thanks-title em { font-style: italic; color: var(--rust-600) }
+
+.thanks-lede {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-warm);
+  text-wrap: pretty;
+}
+.thanks-lede strong { font-weight: 600; color: var(--brown-700) }
+
+/* Summary chips: what the visitor actually asked for ---------------------
+   Hidden until the page fills at least one in, so an empty row never shows. */
+.thanks-chips {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thanks-chips[data-active="true"] { display: flex }
+
+/* The chips start with the `hidden` attribute and the script clears it on the
+   ones it has a value for. An author `display` beats the UA rule behind
+   `hidden`, so that rule has to be restated here or an empty chip shows. */
+.thanks-chip[hidden] { display: none }
+
+.thanks-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--r-chip);
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  font-size: 14px;
+  color: var(--muted);
+  box-shadow: var(--sh-rest);
+}
+.thanks-chip b {
+  font-weight: 600;
+  color: var(--brown-700);
+}
+.thanks-chip svg { color: var(--clay-400); flex: none }
+
+.thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3. What happens next - three steps on one thread
+   -------------------------------------------------------------------------- */
+.s-next { padding: 80px var(--gutter); background: var(--white) }
+.next-head {
+  max-width: var(--container);
+  margin: 0 auto 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.next-steps {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+}
+/* The thread. Sits behind the numerals, inset so it never pokes out of the
+   first and last card. */
+.next-steps::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: var(--ty-step-line);
+}
+
+.next-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 0 12px;
+}
+.next-num {
+  position: relative;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream-100);
+  border: 1px solid var(--line-strong);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--rust-600);
+  flex: none;
+}
+.next-step:first-child .next-num {
+  background: var(--brown-700);
+  border-color: var(--brown-700);
+  color: var(--peach-200);
+}
+.next-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--brown-700);
+}
+.next-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.next-when {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+  color: var(--sand-500);
+}
+
+/* --------------------------------------------------------------------------
+   4. Meanwhile - contact cards on the warm ground
+   -------------------------------------------------------------------------- */
+.s-meanwhile {
+  padding: 80px var(--gutter);
+  background: var(--cream-100);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.meanwhile-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+}
+.meanwhile-copy { display: flex; flex-direction: column; gap: 16px }
+.meanwhile-note {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-warm);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.meanwhile-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.meanwhile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: var(--r-card);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-rest);
+  text-decoration: none;
+  color: inherit;
+}
+.meanwhile-card:hover { color: inherit }
+.meanwhile-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream-100);
+  color: var(--rust-600);
+  margin-bottom: 4px;
+}
+.meanwhile-label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: var(--sand-500);
+}
+.meanwhile-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--brown-700);
+}
+.meanwhile-sub { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft) }
+
+/* The visiting card spans both columns and carries the hours */
+.meanwhile-card--wide { grid-column: 1 / -1 }
+.meanwhile-hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.meanwhile-hours li { display: flex; align-items: center; gap: 8px }
+.meanwhile-hours b { font-weight: 600; color: var(--brown-700) }
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--clay-400);
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Reassurance strip
+   -------------------------------------------------------------------------- */
+.s-assure { background: var(--brown-700); padding: 56px var(--gutter) }
+.assure-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 32px;
+}
+.assure-item { display: flex; flex-direction: column; gap: 8px }
+.assure-item svg { color: var(--peach-200) }
+.assure-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.25;
+}
+.assure-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--on-brown-soft);
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   6. Responsive - matching style.css breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .meanwhile-inner { grid-template-columns: 1fr; gap: 36px }
+}
+
+@media (max-width: 760px) {
+  :root { --ty-seal: 88px }
+
+  .s-thanks { padding: 52px var(--gutter) 60px }
+  .s-thanks::after { display: none }
+  .thanks-title { font-size: 38px }
+  .thanks-lede { font-size: 16px }
+  .thanks-actions { width: 100%; flex-direction: column; align-items: stretch }
+  .thanks-actions .btn { width: 100% }
+
+  .s-next, .s-meanwhile { padding: 56px var(--gutter) }
+  .next-head { margin-bottom: 32px }
+
+  /* The three steps become one column, and the thread turns vertical so the
+     sequence still reads as a sequence. */
+  .next-steps { grid-template-columns: 1fr; gap: 30px }
+  .next-steps::before {
+    top: 26px;
+    bottom: 26px;
+    left: 26px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .next-step {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 18px;
+    padding: 0;
+  }
+  .next-step > div { display: flex; flex-direction: column; gap: 8px }
+  .next-body { max-width: none }
+
+  .meanwhile-cards { grid-template-columns: 1fr }
+  .s-assure { padding: 44px var(--gutter) }
+}
+
+@media (max-width: 400px) {
+  .thanks-title { font-size: 32px }
+}
