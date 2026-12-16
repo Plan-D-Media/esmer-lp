@@ -254,7 +254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <option>Hair fall or hair transplant</option>
               <option>Body (fat loss, toning, stretch marks)</option>
               <option>Women's wellness (private)</option>
-              <option>A seasonal plan (pre-wedding, groom, winter skin)</option>
+              <option value="A seasonal plan (pre-wedding, groom, winter skin)">A seasonal plan (bridal, grooming, hair, winter skin, HIFU)</option>
             </select>
             <span class="field-error" id="hero-concern-err" data-error-for="concern"></span>
           </label>
@@ -370,10 +370,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      ========================================================= -->
 <div class="s-ribbon" aria-hidden="true">
   <div class="marq">
-    <span class="marq-item">Laser Hair Reduction
+    <span class="marq-item">Hydrafacial
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#C97B61"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"></path></svg>
     </span>
-    <span class="marq-item">Hydrafacial
+    <span class="marq-item">Pico Toning
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#C97B61"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"></path></svg>
+    </span>
+    <span class="marq-item">Laser Hair Reduction
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#C97B61"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"></path></svg>
     </span>
     <span class="marq-item">Pigmentation &amp; Tan
@@ -406,10 +409,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="marq-item">Skin Boosters
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#C97B61"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"></path></svg>
     </span>
-    <span class="marq-item">Laser Hair Reduction
+    <span class="marq-item">Hydrafacial
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#C97B61"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"></path></svg>
     </span>
-    <span class="marq-item">Hydrafacial
+    <span class="marq-item">Pico Toning
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#C97B61"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"></path></svg>
+    </span>
+    <span class="marq-item">Laser Hair Reduction
       <svg width="14" height="14" viewBox="0 0 24 24" fill="#C97B61"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"></path></svg>
     </span>
     <span class="marq-item">Pigmentation &amp; Tan
@@ -487,8 +493,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Hair -->
       <a class="tile lift zoom" href="#enquire">
-        <img class="photo" data-photo src="images/treat-hair.webp" width="1000" height="666"
-             alt="Long hair shown before and after hair fall treatment at ESMER Skin &amp; Wellness, Kolkata"
+        <img class="photo" data-photo src="images/treat-hair.webp" width="1536" height="1024"
+             alt="Long, healthy-looking hair"
              loading="lazy" decoding="async">
         <div class="tile-scrim" aria-hidden="true"></div>
         <span class="tile-count">3 TREATMENTS</span>
@@ -566,7 +572,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      6. SEASONAL PLANS - tab selector + split panel.
      All 5 tabs and all 5 panels are in the HTML; one panel is
      visible at a time via the hidden attribute.
-     Each plan states its inclusions and a plain price, as NMC requires.
+     Each plan states its inclusions; plan cost is given after the consultation.
      ========================================================= -->
 <section class="s-plans" id="plans">
   <div class="wrap">
@@ -574,29 +580,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow rv">SEASONAL TREATMENT PLANS &middot; DECEMBER TO FEBRUARY</p>
       <h2 class="rv">Planned care for the <em>wedding months</em> and the winter</h2>
       <p class="sec-intro rv">
-        Fixed services at a stated price, scheduled by your doctor. Choose a plan to see what's included.
+        Planned services, scheduled by your doctor. Choose a plan to see what's included.
       </p>
     </div>
 
     <div class="tablist rv" role="tablist" aria-label="Seasonal plans">
-      <button class="tab" type="button" role="tab" id="plan-tab-0" aria-controls="plan-panel-0" aria-selected="true"  tabindex="0"  data-track="plan_tab" data-plan="Pre-Wedding Skin Plan">
-        <span class="tab-label">Pre-Wedding</span><span class="tab-sub">For brides</span>
+      <button class="tab" type="button" role="tab" id="plan-tab-0" aria-controls="plan-panel-0" aria-selected="true"  tabindex="0"  data-track="plan_tab" data-plan="bridal">
+        <span class="tab-label">Bridal</span><span class="tab-sub">For brides</span>
       </button>
-      <button class="tab" type="button" role="tab" id="plan-tab-1" aria-controls="plan-panel-1" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="Groom's Skin &amp; Grooming Plan">
-        <span class="tab-label">Groom's Plan</span><span class="tab-sub">For grooms</span>
+      <button class="tab" type="button" role="tab" id="plan-tab-1" aria-controls="plan-panel-1" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="mens-grooming">
+        <span class="tab-label">Men's Grooming</span><span class="tab-sub">For grooms and men</span>
       </button>
-      <button class="tab" type="button" role="tab" id="plan-tab-2" aria-controls="plan-panel-2" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="Winter Skin Repair Programme">
-        <span class="tab-label">Winter Skin</span><span class="tab-sub">Dry, flaky skin</span>
+      <button class="tab" type="button" role="tab" id="plan-tab-2" aria-controls="plan-panel-2" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="hair-care">
+        <span class="tab-label">Hair Care</span><span class="tab-sub">Hair fall and dandruff</span>
       </button>
-      <button class="tab" type="button" role="tab" id="plan-tab-3" aria-controls="plan-panel-3" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="Winter-Start Laser Hair Reduction">
-        <span class="tab-label">Laser Hair Reduction</span><span class="tab-sub">Start in winter</span>
+      <button class="tab" type="button" role="tab" id="plan-tab-3" aria-controls="plan-panel-3" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="winter-skin-repair">
+        <span class="tab-label">Winter Skin Repair</span><span class="tab-sub">Dry, dull winter skin</span>
       </button>
-      <button class="tab" type="button" role="tab" id="plan-tab-4" aria-controls="plan-panel-4" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="New Year Women's Health Check-in">
-        <span class="tab-label">Women's Health</span><span class="tab-sub">Private check-in</span>
+      <button class="tab" type="button" role="tab" id="plan-tab-4" aria-controls="plan-panel-4" aria-selected="false" tabindex="-1" data-track="plan_tab" data-plan="hifu">
+        <span class="tab-label">HIFU</span><span class="tab-sub">Skin tightening and lift</span>
       </button>
     </div>
 
-    <!-- Panel 0: Pre-Wedding Skin Plan -->
+    <!-- Panel 0: Bridal Skin Plan -->
     <div class="plan-panel" id="plan-panel-0" role="tabpanel" aria-labelledby="plan-tab-0" tabindex="0">
       <div class="plan-photo plan-photo--meta-tr zoom">
         <img class="photo kb" data-photo src="images/plan-pre-wedding.webp" width="1122" height="1402"
@@ -615,33 +621,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="plan-body in">
-        <p class="plan-eyebrow">PRE-WEDDING SKIN PLAN</p>
+        <p class="plan-eyebrow">BRIDAL SKIN PLAN</p>
         <h3 class="plan-title">Wedding skin works best with a plan</h3>
-        <p class="plan-line">A dermatologist maps your skin, then schedules every session around your date.</p>
+        <p class="plan-line">A dermatologist maps your skin, then schedules every session around your date. Each plan is customised to you.</p>
         <ul class="plan-incl">
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Dermatologist assessment and personalised plan</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>3&ndash;4 medi-facial or peel sessions</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Dermatologist assessment and customised plan</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Medi-facials or peels, as advised</span></li>
           <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Tan, pigmentation and under-eye care</span></li>
           <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Final session in the wedding week</span></li>
         </ul>
         <div class="plan-foot">
-          <span class="plan-price-block">
-            <span class="plan-price-label">Plan price</span><!-- RESTORE when ESMER confirms: <span class="plan-price-label">Plan price &middot; [EMI available]</span> -->
-            <!-- RESTORE when ESMER confirms: <span class="plan-price">&#8377;[X]</span> -->
-            <span class="plan-price-label">Plan price shared at your consultation</span>
-          </span>
+          <span class="plan-price-block"></span>
           <span class="plan-actions">
-            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="Pre-Wedding Skin Plan" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
+            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="bridal" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
               Enquire about this plan
               <svg class="arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Pre-Wedding%20Skin%20Plan." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_pre_wedding">WhatsApp us</a>
+            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Bridal%20Skin%20Plan.%20My%20wedding%20date%20is%20___." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_bridal">WhatsApp us</a>
           </span>
         </div>
       </div>
     </div>
 
-    <!-- Panel 1: Groom's Skin & Grooming Plan -->
+    <!-- Panel 1: Men's Grooming Plan -->
     <div class="plan-panel" id="plan-panel-1" role="tabpanel" aria-labelledby="plan-tab-1" tabindex="0" hidden>
       <div class="plan-photo zoom">
         <img class="photo kb" data-photo src="images/plan-groom.webp" width="1080" height="1350"
@@ -650,47 +652,84 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="plan-meta in dly-20">
           <span class="plan-meta-cell">
             <span class="plan-meta-label">DURATION</span>
-            <span class="plan-meta-value">6&ndash;10 weeks</span>
+            <span class="plan-meta-value">As advised</span>
           </span>
           <span class="plan-meta-divider" aria-hidden="true"></span>
           <span class="plan-meta-cell">
             <span class="plan-meta-label">FOR</span>
-            <span class="plan-meta-value">Grooms</span>
+            <span class="plan-meta-value">Grooms and men</span>
           </span>
         </div>
       </div>
       <div class="plan-body in">
-        <p class="plan-eyebrow">GROOM'S SKIN &amp; GROOMING PLAN</p>
-        <h3 class="plan-title">The groom gets photographed too</h3>
-        <p class="plan-line">A skin and beard-line plan, led by a dermatologist.</p>
+        <p class="plan-eyebrow">MEN'S GROOMING PLAN</p>
+        <h3 class="plan-title">Grooming, planned by a dermatologist</h3>
+        <p class="plan-line">For grooms and men who want sharper skin and a cleaner beard line.</p>
         <ul class="plan-incl">
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Dermatologist assessment</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>2&ndash;3 medi-facials for texture and oil control</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Beard-line laser, sessions as advised</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Under-eye care and a final pre-event session</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Beard shaping</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>HydraFacial</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Pico toning</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Hair care services</span></li>
         </ul>
         <div class="plan-foot">
-          <span class="plan-price-block">
-            <span class="plan-price-label">Plan price</span>
-            <!-- RESTORE when ESMER confirms: <span class="plan-price">&#8377;[X]</span> -->
-            <span class="plan-price-label">Plan price shared at your consultation</span>
-          </span>
+          <span class="plan-price-block"></span>
           <span class="plan-actions">
-            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="Groom's Skin &amp; Grooming Plan" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
+            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="mens-grooming" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
               Enquire about this plan
               <svg class="arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20the%20Groom%27s%20Plan.%20My%20wedding%20date%20is%20___." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_groom">WhatsApp us</a>
+            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Men%27s%20Grooming%20Plan." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_mens_grooming">WhatsApp us</a>
           </span>
         </div>
       </div>
     </div>
 
-    <!-- Panel 2: Winter Skin Repair Programme -->
+    <!-- Panel 2: Hair Care Plan -->
     <div class="plan-panel" id="plan-panel-2" role="tabpanel" aria-labelledby="plan-tab-2" tabindex="0" hidden>
       <div class="plan-photo zoom">
+        <img class="photo kb" data-photo src="images/plan-hair-care.webp" width="1131" height="1391"
+             alt="Doctor applying a scalp treatment at the hairline"
+             loading="lazy" decoding="async">
+        <div class="plan-meta in dly-20">
+          <span class="plan-meta-cell">
+            <span class="plan-meta-label">DURATION</span>
+            <span class="plan-meta-value">As advised</span>
+          </span>
+          <span class="plan-meta-divider" aria-hidden="true"></span>
+          <span class="plan-meta-cell">
+            <span class="plan-meta-label">FOR</span>
+            <span class="plan-meta-value">Hair fall and dandruff</span>
+          </span>
+        </div>
+      </div>
+      <div class="plan-body in">
+        <p class="plan-eyebrow">HAIR CARE PLAN</p>
+        <h3 class="plan-title">Hair fall is assessed first, then treated</h3>
+        <p class="plan-line">A doctor checks your scalp before choosing the treatment.</p>
+        <ul class="plan-incl">
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Doctor's scalp assessment</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Dandruff treatment</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>GFC sessions, as advised</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Exosome therapy, as advised</span></li>
+        </ul>
+        <div class="plan-foot">
+          <span class="plan-price-block"></span>
+          <span class="plan-actions">
+            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="hair-care" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
+              Enquire about this plan
+              <svg class="arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Hair%20Care%20Plan." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_hair_care">WhatsApp us</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Winter Skin Repair Programme -->
+    <div class="plan-panel" id="plan-panel-3" role="tabpanel" aria-labelledby="plan-tab-3" tabindex="0" hidden>
+      <div class="plan-photo zoom">
         <img class="photo kb" data-photo src="images/plan-winter-skin.webp" width="1080" height="1350"
-             alt="ESMER Winter Skin Repair Programme, doctor-led care over 4 to 6 weeks for dry winter skin"
+             alt="ESMER Winter Skin Repair Programme"
              loading="lazy" decoding="async">
         <div class="plan-meta in dly-20">
           <span class="plan-meta-cell">
@@ -700,7 +739,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="plan-meta-divider" aria-hidden="true"></span>
           <span class="plan-meta-cell">
             <span class="plan-meta-label">FOR</span>
-            <span class="plan-meta-value">Dry, flaky skin</span>
+            <span class="plan-meta-value">Dry, dull winter skin</span>
           </span>
         </div>
       </div>
@@ -708,114 +747,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="plan-eyebrow">WINTER SKIN REPAIR PROGRAMME</p>
         <h3 class="plan-title">Winter dryness is a barrier problem</h3>
         <p class="plan-line">Cold, dry air pulls moisture from the skin. This programme focuses on repairing the barrier.</p>
+        <!-- ESMER to confirm: "profile" = Profhilo? which laser? -->
         <ul class="plan-incl">
           <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Dermatologist consultation</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>2 hydrating barrier-repair medi-facials</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Lip and hand care</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Home-care routine and a review visit</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Skin boosters, as advised</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Injectable skin boosters, as advised by your doctor</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Laser care, as advised</span></li>
         </ul>
         <div class="plan-foot">
-          <span class="plan-price-block">
-            <span class="plan-price-label">Programme price</span>
-            <!-- RESTORE when ESMER confirms: <span class="plan-price">&#8377;[X]</span> -->
-            <span class="plan-price-label">Plan price shared at your consultation</span>
-          </span>
+          <span class="plan-price-block"></span>
           <span class="plan-actions">
-            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="Winter Skin Repair Programme" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
+            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="winter-skin-repair" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
               Enquire about this plan
               <svg class="arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Winter%20Skin%20Repair%20Programme." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_winter_skin">WhatsApp us</a>
+            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Winter%20Skin%20Repair%20Programme." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_winter_skin_repair">WhatsApp us</a>
           </span>
         </div>
       </div>
     </div>
 
-    <!-- Panel 3: Winter-Start Laser Hair Reduction -->
-    <div class="plan-panel" id="plan-panel-3" role="tabpanel" aria-labelledby="plan-tab-3" tabindex="0" hidden>
-      <div class="plan-photo zoom">
-        <img class="photo kb" data-photo src="images/plan-laser.webp" width="1080" height="1350"
-             alt="ESMER Winter-Start Laser Hair Reduction, sessions planned from December over 4 to 6 months"
-             loading="lazy" decoding="async">
-        <div class="plan-meta in dly-20">
-          <span class="plan-meta-cell">
-            <span class="plan-meta-label">DURATION</span>
-            <span class="plan-meta-value">4&ndash;6 months</span>
-          </span>
-          <span class="plan-meta-divider" aria-hidden="true"></span>
-          <span class="plan-meta-cell">
-            <span class="plan-meta-label">FOR</span>
-            <span class="plan-meta-value">Women &amp; men</span>
-          </span>
-        </div>
-      </div>
-      <div class="plan-body in">
-        <p class="plan-eyebrow">WINTER-START LASER HAIR REDUCTION</p>
-        <h3 class="plan-title">Start laser hair reduction in winter</h3>
-        <p class="plan-line">Less strong sun between sessions suits the treatment, which runs over several weeks.</p>
-        <ul class="plan-incl">
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Consultation and patch test first</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Sessions per area, advised after assessment</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Dermatologist-supervised protocol</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Long-term reduction, maintenance if needed</span></li>
-        </ul>
-        <div class="plan-foot">
-          <span class="plan-price-block">
-            <span class="plan-price-label">Underarms, per session, from</span><!-- RESTORE when ESMER confirms: <span class="plan-price-label">Underarms, per session, from &middot; [EMI available]</span> -->
-            <!-- RESTORE when ESMER confirms: <span class="plan-price">&#8377;[X]</span> -->
-            <span class="plan-price-label">Plan price shared at your consultation</span>
-          </span>
-          <span class="plan-actions">
-            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="Winter-Start Laser Hair Reduction" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
-              Enquire about this plan
-              <svg class="arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </a>
-            <a class="btn btn-outline btn-50-narrow" href="#enquire" data-plan-enquire data-plan="Winter-Start Laser Hair Reduction" data-concern="Laser hair reduction">Get a quote</a>
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Panel 4: New Year Women's Health Check-in -->
+    <!-- Panel 4: HIFU Skin Tightening -->
     <div class="plan-panel" id="plan-panel-4" role="tabpanel" aria-labelledby="plan-tab-4" tabindex="0" hidden>
       <div class="plan-photo plan-photo--meta-br zoom">
-        <img class="photo kb" data-photo src="images/plan-womens-health.webp" width="1080" height="1350"
-             alt="ESMER New Year Women&#39;s Health Check-in, a private consultation"
+        <img class="photo kb" data-photo src="images/Hifu-image.jpg" width="1352" height="1163"
+             alt="Ultracel Q+ HIFU platform at ESMER"
              loading="lazy" decoding="async">
         <div class="plan-meta in dly-20">
           <span class="plan-meta-cell">
             <span class="plan-meta-label">DURATION</span>
-            <span class="plan-meta-value">1&ndash;2 visits</span>
+            <span class="plan-meta-value">As advised</span>
           </span>
           <span class="plan-meta-divider" aria-hidden="true"></span>
           <span class="plan-meta-cell">
             <span class="plan-meta-label">FOR</span>
-            <span class="plan-meta-value">Women 30&ndash;55</span>
+            <span class="plan-meta-value">Skin tightening and lift</span>
           </span>
         </div>
       </div>
       <div class="plan-body in">
-        <p class="plan-eyebrow">NEW YEAR WOMEN'S HEALTH CHECK-IN</p>
-        <h3 class="plan-title">A private check-in, for you</h3>
-        <p class="plan-line">For the changes after childbirth and around menopause, with ESMER's gynaecologist.</p>
+        <p class="plan-eyebrow">HIFU SKIN TIGHTENING</p>
+        <h3 class="plan-title">Tightening that works beneath the surface</h3>
+        <p class="plan-line">Focused ultrasound on the Ultracel Q+ HIFU platform, after a consultation.</p>
         <ul class="plan-incl">
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Private consultation with the gynaecologist</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Hormonal health review</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Pelvic-floor assessment</span></li>
-          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Personalised care plan</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Consultation and skin assessment</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Ultracel Q+ HIFU session, as advised</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Aftercare guidance</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span>Review visit</span></li>
         </ul>
         <div class="plan-foot">
-          <span class="plan-price-block">
-            <span class="plan-price-label">Check-in price</span>
-            <!-- RESTORE when ESMER confirms: <span class="plan-price">&#8377;[X]</span> -->
-            <span class="plan-price-label">Plan price shared at your consultation</span>
-          </span>
+          <span class="plan-price-block"></span>
           <span class="plan-actions">
-            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="New Year Women's Health Check-in" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
+            <a class="btn btn-primary btn-50" href="#enquire" data-plan-enquire data-plan="hifu" data-concern="A seasonal plan (pre-wedding, groom, winter skin)">
               Enquire about this plan
               <svg class="arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20book%20a%20private%20women%27s%20health%20check-in." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_womens_health">WhatsApp us</a>
+            <a class="btn btn-outline btn-50-narrow" href="https://wa.me/919147770234?text=Hi%2C%20I%27d%20like%20to%20know%20about%20HIFU%20skin%20tightening." target="_blank" rel="noopener" data-track="whatsapp_click" data-location="plan_hifu">WhatsApp us</a>
           </span>
         </div>
       </div>
@@ -1267,7 +1254,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
           <p>Cost depends on the treatment, the area and the number of sessions you need, so the exact figure is given in your plan after the consultation.</p>
-          <!-- RESTORE when ESMER confirms: The seasonal plans above show their price up front. [Consultation fee: &#8377;X] -->
         </details>
 
         <!-- <details class="faq-item">
@@ -1387,7 +1373,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <option>Hair fall or hair transplant</option>
             <option>Body (fat loss, toning, stretch marks)</option>
             <option>Women's wellness (private)</option>
-            <option>A seasonal plan (pre-wedding, groom, winter skin)</option>
+            <option value="A seasonal plan (pre-wedding, groom, winter skin)">A seasonal plan (bridal, grooming, hair, winter skin, HIFU)</option>
           </select>
           <span class="field-error" id="final-concern-err" data-error-for="concern"></span>
         </label>
